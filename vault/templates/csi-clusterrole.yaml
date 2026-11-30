@@ -13,6 +13,7 @@ metadata:
     app.kubernetes.io/name: {{ include "vault.name" . }}-csi-provider
     app.kubernetes.io/instance: {{ .Release.Name }}
     app.kubernetes.io/managed-by: {{ .Release.Service }}
+    {{- include "vault.commonLabels" (dict "ctx" . "version" .Values.csi.image.tag) | nindent 4 }}
 rules:
 - apiGroups:
   - ""
@@ -20,4 +21,12 @@ rules:
   - serviceaccounts/token
   verbs:
   - create
+# Required by the vault-csi-provider "aws" auth type to read the IAM role
+# annotation from the requesting pod's service account.
+- apiGroups:
+  - ""
+  resources:
+  - serviceaccounts
+  verbs:
+  - get
 {{- end }}

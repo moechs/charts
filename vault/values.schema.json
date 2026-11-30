@@ -8,6 +8,10 @@
                 "agent": {
                     "type": "object",
                     "properties": {
+                        "binary": {
+                            "type": "string",
+                            "minLength": 1
+                        },
                         "enabled": {
                             "type": "boolean"
                         },
@@ -250,6 +254,12 @@
                 },
                 "externalVaultAddr": {
                     "type": "string"
+                },
+                "extraLabels": {
+                    "type": [
+                      "object",
+                      "string"
+                    ]
                 },
                 "imagePullSecrets": {
                     "type": "array"
