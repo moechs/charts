@@ -23,14 +23,14 @@
 | haproxy-ingress | 0.16.4 | Ingress controller for HAProxy loadbalancer |
 | harbor | 1.19.4 | An open source trusted cloud native registry that stores, signs, and |
 | headlamp | 0.46.0 | Headlamp is an easy-to-use and extensible Kubernetes web UI. |
-| higress | 2.2.6 | Helm chart for deploying Higress gateways |
+| higress | 2.2.7 | Helm chart for deploying Higress gateways |
 | imgproxy | 1.1.0 | A fast and secure standalone server for resizing and converting remote |
 | ingress-nginx | 4.15.1 | Ingress controller for Kubernetes using NGINX as a reverse proxy and |
-| jenkins | 5.14.2 | 'Jenkins - Build great things at any scale! As the leading open source |
+| jenkins | 5.14.5 | 'Jenkins - Build great things at any scale! As the leading open source |
 | jira | 2.0.22 | A chart for installing Jira Data Center on Kubernetes |
 | jumpserver | v5.2.1 | A Helm chart for Deploying Jumpserver on Kubernetes |
 | kafka | 32.5.0 | Apache Kafka is a distributed streaming platform designed to build real-time |
-| kube-prometheus-stack | 94.2.1 | kube-prometheus-stack collects Kubernetes manifests, Grafana dashboards, |
+| kube-prometheus-stack | 94.2.2 | kube-prometheus-stack collects Kubernetes manifests, Grafana dashboards, |
 | kube-starrocks | 1.11.8 | kube-starrocks includes two subcharts, operator and starrocks |
 | kubetail | 0.26.0 | General-purpose logging dashboard for Kubernetes |
 | lobe-chat | 1.143.3 | A Helm chart for deploying lobe-chat on Kubernetes |
@@ -52,7 +52,7 @@
 | openldap | 2.0.4 | Community developed LDAP software |
 | openobserve-collector | 0.9.2 | An opinionated installation of OTEL Collector for OpenObserve |
 | openobserve-standalone | 1.1.8 | Logs, Metrics and Traces, Dashboards, RUM, Error tracking, Session replay |
-| openobserve | 1.1.10 | Logs, Metrics and Traces, Dashboards, RUM, Error tracking, Session replay |
+| openobserve | 1.1.11 | Logs, Metrics and Traces, Dashboards, RUM, Error tracking, Session replay |
 | openspeedtest | 2.0.6 | SpeedTest by OpenSpeedTest |
 | pgadmin4 | 1.62.0 | pgAdmin4 is a web based administration tool for PostgreSQL database |
 | photoprism | 1.4.8 | A Photoprism Helm chart for Kubernetes |
@@ -64,7 +64,7 @@
 | rancher | 2.15.3 | Install Rancher Server to manage Kubernetes clusters across providers. |
 | redis | 24.2.0 | Redis(R) is an open source, advanced key-value store. It is often referred |
 | rook-ceph-cluster | v1.21.3 | Manages a single Ceph cluster namespace for Rook |
-| rook-ceph | v1.21.3 | File, Block, and Object Storage Services for your Cloud-Native Environment |
+| rook-ceph | 1.21.3 | File, Block, and Object Storage Services for your Cloud-Native Environment |
 | rustfs | 1.0.7 | RustFS helm chart to deploy RustFS on kubernetes cluster. |
 | step-certificates | 1.30.1 | An online certificate authority and related tools for secure automated |
 | system-upgrade-controller | 0.7.0 | Kubernetes-native upgrade controller (for nodes) |
@@ -72,7 +72,7 @@
 | traefik | 43.0.0 | A Traefik based Kubernetes ingress controller |
 | uptime-kuma | 4.2.0 | A self-hosted Monitoring tool like "Uptime-Robot". |
 | valkey | 1.0.0 | Valkey, an open source, high-performance in-memory datastore |
-| vault | 0.34.1 | Official HashiCorp Vault Chart |
+| vault | 0.35.0 | Official HashiCorp Vault Chart |
 | vector | 0.62.1 | Helm chart for Vector, a lightweight, ultra-fast tool for building observability |
 | victoria-logs-agent | 0.2.12 | VictoriaLogs Agent - accepts logs from various protocols and replicates |
 | victoria-logs-cluster | 0.2.13 | The VictoriaLogs cluster Helm chart deploys VictoriaLogs cluster database |
