@@ -1,7 +1,7 @@
 annotations:
   artifacthub.io/category: integration-delivery
   artifacthub.io/changes: |
-    - Join line breaks in `controller.javaOpts` and `controller.jenkinsOpts` into spaces, so multi-line values (for example a `|` block) no longer break the rendering of the controller StatefulSet. The descriptions of both values now say that system properties (`-D...`) belong in `controller.javaOpts`, because Jenkins rejects them as command line arguments in `JENKINS_OPTS`.
+    - Fix agent `additionalContainers` that set only `resources.requests` or only `resources.limits`, or leave out `args`. The chart failed to render with `nil pointer evaluating interface {}.cpu` or `invalid value; expected string`. A missing `limits` or `requests` map now renders empty, like a missing field in one, and a missing `args` renders as empty args.
   artifacthub.io/images: |
     - name: jenkins
       image: docker.io/jenkins/jenkins:2.580.3-jdk25
@@ -46,4 +46,4 @@ sources:
 - https://github.com/maorfr/kube-tasks
 - https://github.com/jenkinsci/configuration-as-code-plugin
 type: application
-version: 5.14.2
+version: 5.14.5
