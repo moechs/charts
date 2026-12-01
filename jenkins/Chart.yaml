@@ -1,7 +1,7 @@
 annotations:
   artifacthub.io/category: integration-delivery
   artifacthub.io/changes: |
-    - Fix agent `additionalContainers` that set only `resources.requests` or only `resources.limits`, or leave out `args`. The chart failed to render with `nil pointer evaluating interface {}.cpu` or `invalid value; expected string`. A missing `limits` or `requests` map now renders empty, like a missing field in one, and a missing `args` renders as empty args.
+    - Update `configuration-as-code` to version `2153.v419360f1db_66`
   artifacthub.io/images: |
     - name: jenkins
       image: docker.io/jenkins/jenkins:2.580.3-jdk25
@@ -46,4 +46,4 @@ sources:
 - https://github.com/maorfr/kube-tasks
 - https://github.com/jenkinsci/configuration-as-code-plugin
 type: application
-version: 5.14.5
+version: 5.14.8
