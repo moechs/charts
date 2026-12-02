@@ -88,6 +88,9 @@
                         "healthPort": {
                             "type": "integer"
                         },
+                        "listenIPv6": {
+                            "type": "boolean"
+                        },
                         "maxconn": {
                             "type": "integer"
                         },
@@ -274,6 +277,9 @@
                         },
                         "port": {
                             "type": "integer"
+                        },
+                        "trafficDistribution": {
+                            "type": "string"
                         },
                         "type": {
                             "type": "string"
@@ -843,6 +849,9 @@
                         },
                         "port": {
                             "type": "integer"
+                        },
+                        "trafficDistribution": {
+                            "type": "string"
                         },
                         "type": {
                             "type": "string"

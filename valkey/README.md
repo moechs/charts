@@ -1,6 +1,6 @@
 # valkey
 
-![Version: 1.0.0](https://img.shields.io/badge/Version-1.0.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 9.1.3](https://img.shields.io/badge/AppVersion-9.1.3-informational?style=flat-square)
+![Version: 1.1.0](https://img.shields.io/badge/Version-1.1.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 9.2.1](https://img.shields.io/badge/AppVersion-9.2.1-informational?style=flat-square)
 
 Valkey, an open source, high-performance in-memory datastore
 
@@ -40,10 +40,10 @@ helm install valkey valkey/valkey
 **OCI registry:**
 
 ```bash
-helm install valkey oci://ghcr.io/valkey-io/valkey-helm/valkey --version 1.0.0
+helm install valkey oci://ghcr.io/valkey-io/valkey-helm/valkey --version 1.1.0
 ```
 
-The examples below use `valkey/valkey`; replace `valkey/valkey` with `oci://ghcr.io/valkey-io/valkey-helm/valkey --version 1.0.0` to install from the OCI registry.
+The examples below use `valkey/valkey`; replace `valkey/valkey` with `oci://ghcr.io/valkey-io/valkey-helm/valkey --version 1.1.0` to install from the OCI registry.
 Service names assume a release named `valkey`.
 
 These commands are the shortest way to try each mode and run without authentication.
@@ -333,6 +333,8 @@ After a failover clients get connection errors until HAProxy sees the new primar
 HAProxy runs 3 pods by default (`haproxy.replicas`), labelled `app.kubernetes.io/name: valkey-haproxy` and `app.kubernetes.io/component: haproxy`.
 Like the Sentinels, they take their own `haproxy.affinity`, `haproxy.topologySpreadConstraints`, `haproxy.podLabels`, `haproxy.podAnnotations`, `haproxy.nodeSelector` and `haproxy.tolerations`, and their own `haproxy.podDisruptionBudget`.
 `haproxy.strategy` sets the Deployment's rollout strategy.
+`haproxy.service.trafficDistribution: PreferClose` prefers HAProxy pods in the client's zone, and `replica.service.trafficDistribution` does the same for reads; see [internals](docs/internals.md#zone-aware-routing).
+HAProxy listens on IPv4 only by default; set `haproxy.config.listenIPv6: true` on IPv6-only clusters and on dual stack clusters whose primary family is IPv6.
 
 With authentication, HAProxy health checks Valkey as `haproxy.checkUser` (default `default`), which needs `+info` and `+ping`.
 
@@ -507,6 +509,7 @@ Use the `valkey-operator` and `valkey-resources` charts in this repository inste
 | haproxy.config.checkInterval | string | `"2s"` |  |
 | haproxy.config.checkTimeout | string | `"5s"` |  |
 | haproxy.config.healthPort | int | `8404` |  |
+| haproxy.config.listenIPv6 | bool | `false` |  |
 | haproxy.config.maxconn | int | `4096` |  |
 | haproxy.config.timeout.client | string | `"1m"` |  |
 | haproxy.config.timeout.connect | string | `"5s"` |  |
@@ -543,6 +546,7 @@ Use the `valkey-operator` and `valkey-resources` charts in this repository inste
 | haproxy.service.loadBalancerSourceRanges | list | `[]` |  |
 | haproxy.service.nodePort | int | `0` |  |
 | haproxy.service.port | int | `6379` |  |
+| haproxy.service.trafficDistribution | string | `""` |  |
 | haproxy.service.type | string | `"ClusterIP"` |  |
 | haproxy.strategy | object | `{}` |  |
 | haproxy.tls.clientCertFile | string | `""` |  |
@@ -669,6 +673,7 @@ Use the `valkey-operator` and `valkey-resources` charts in this repository inste
 | replica.service.loadBalancerSourceRanges | list | `[]` |  |
 | replica.service.nodePort | int | `0` |  |
 | replica.service.port | int | `6379` |  |
+| replica.service.trafficDistribution | string | `""` |  |
 | replica.service.type | string | `"ClusterIP"` |  |
 | resources | object | `{}` |  |
 | runtimeClassName | string | `""` |  |
