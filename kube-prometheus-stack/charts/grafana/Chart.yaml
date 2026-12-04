@@ -23,7 +23,7 @@ maintainers:
   url: https://github.com/QuentinBisson
 name: grafana
 sources:
-- https://github.com/grafana/grafana
 - https://github.com/grafana-community/helm-charts
+- https://github.com/grafana/grafana
 type: application
-version: 14.7.0
+version: 14.7.1
