@@ -42,11 +42,22 @@ spec:
       {{- end }}
       serviceAccountName: {{ template "jumpserver.serviceAccountName" $ }}
       securityContext:
+        {{- if hasKey $.Values.celery "podSecurityContext" }}
+        {{- toYaml $.Values.celery.podSecurityContext | nindent 8 }}
+        {{- else }}
         {{- toYaml .podSecurityContext | nindent 8 }}
+        {{- end }}
+      {{- if $.Values.xpack.enabled }}
+      {{- include "jumpserver.licenseInit" (dict "image" $imageWithTag "root" $) | nindent 6 }}
+      {{- end }}
       containers:
         - name: {{ $containerName }}
           securityContext:
+            {{- if hasKey $.Values.celery "securityContext" }}
+            {{- toYaml $.Values.celery.securityContext | nindent 12 }}
+            {{- else }}
             {{- toYaml .securityContext | nindent 12 }}
+            {{- end }}
           image: {{ $imageWithTag }}
           imagePullPolicy: {{ .image.pullPolicy | quote }}
           args: ["start", "task"]
@@ -135,6 +146,9 @@ spec:
           resources:
             {{- toYaml .resources | nindent 12 }}
           volumeMounts:
+            {{- if $.Values.xpack.enabled }}
+            {{- include "jumpserver.licenseClientMounts" $ | nindent 12 }}
+            {{- end }}
             - mountPath: "/opt/jumpserver/data"
               name: "jms-core-data"
               {{- if .persistence.subPath }}
@@ -145,6 +159,9 @@ spec:
           {{- end }}
       restartPolicy: Always
       volumes:
+        {{- if $.Values.xpack.enabled }}
+        {{- include "jumpserver.licenseClientVolumes" $ | nindent 8 }}
+        {{- end }}
         - persistentVolumeClaim:
             {{- if .persistence.existingClaim }}
             claimName: {{ .persistence.existingClaim | quote }}
