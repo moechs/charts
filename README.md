@@ -26,7 +26,7 @@
 | higress | 2.2.8 | Helm chart for deploying Higress gateways |
 | imgproxy | 1.1.0 | A fast and secure standalone server for resizing and converting remote |
 | ingress-nginx | 4.15.1 | Ingress controller for Kubernetes using NGINX as a reverse proxy and |
-| jenkins | 5.14.8 | 'Jenkins - Build great things at any scale! As the leading open source |
+| jenkins | 5.14.9 | 'Jenkins - Build great things at any scale! As the leading open source |
 | jira | 2.0.22 | A chart for installing Jira Data Center on Kubernetes |
 | jumpserver | v5.3.0 | A Helm chart for Deploying Jumpserver on Kubernetes |
 | kafka | 32.5.0 | Apache Kafka is a distributed streaming platform designed to build real-time |
@@ -46,6 +46,7 @@
 | nui | 0.1.6 | NATS Free and open source UI |
 | ollama | 1.96.0 | Get up and running with large language models locally. |
 | onedev | 11.9.0 | All-In-One DevOps Platform |
+| open-webui | 18.5.0 | "Open WebUI |
 | opencost | 2.5.35 | OpenCost and OpenCost UI |
 | openebs | 4.6.2 | Containerized Attached Storage for Kubernetes |
 | openldap-stack-ha | 4.3.3 | Community developed LDAP software |
