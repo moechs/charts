@@ -38,6 +38,7 @@ nui|https://nats-nui.github.io/k8s/helm/charts
 ollama|https://otwld.github.io/ollama-helm
 onedev|https://dl.cloudsmith.io/public/onedev/onedev/helm/charts
 opencost|https://opencost.github.io/opencost-helm-chart
+open-webui|https://open-webui.github.io/helm-charts
 openebs|https://openebs.github.io/openebs
 openldap|https://jp-gouin.github.io/helm-openldap
 openobserve-collector|https://charts.openobserve.ai
