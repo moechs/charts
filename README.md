@@ -21,12 +21,12 @@
 | gitlab | 10.6.3 | GitLab is the most comprehensive AI-powered DevSecOps Platform. |
 | grafana | 14.7.1 | The leading tool for querying and visualizing time series and metrics. |
 | haproxy-ingress | 0.16.4 | Ingress controller for HAProxy loadbalancer |
-| harbor | 1.19.4 | An open source trusted cloud native registry that stores, signs, and |
+| harbor | 1.19.5 | An open source trusted cloud native registry that stores, signs, and |
 | headlamp | 0.46.0 | Headlamp is an easy-to-use and extensible Kubernetes web UI. |
 | higress | 2.2.8 | Helm chart for deploying Higress gateways |
 | imgproxy | 1.1.0 | A fast and secure standalone server for resizing and converting remote |
 | ingress-nginx | 4.15.1 | Ingress controller for Kubernetes using NGINX as a reverse proxy and |
-| jenkins | 5.14.9 | 'Jenkins - Build great things at any scale! As the leading open source |
+| jenkins | 5.14.11 | 'Jenkins - Build great things at any scale! As the leading open source |
 | jira | 2.0.22 | A chart for installing Jira Data Center on Kubernetes |
 | jumpserver | v5.3.0 | A Helm chart for Deploying Jumpserver on Kubernetes |
 | kafka | 32.5.0 | Apache Kafka is a distributed streaming platform designed to build real-time |
@@ -64,8 +64,8 @@
 | prometheus-smartctl-exporter | 0.20.1 | A Helm chart for Kubernetes |
 | rancher | 2.16.0 | Install Rancher Server to manage Kubernetes clusters across providers. |
 | redis | 24.2.0 | Redis(R) is an open source, advanced key-value store. It is often referred |
-| rook-ceph-cluster | 1.21.3 | Manages a single Ceph cluster namespace for Rook |
-| rook-ceph | 1.21.3 | File, Block, and Object Storage Services for your Cloud-Native Environment |
+| rook-ceph-cluster | v1.21.3 | Manages a single Ceph cluster namespace for Rook |
+| rook-ceph | v1.21.3 | File, Block, and Object Storage Services for your Cloud-Native Environment |
 | rustfs | 1.0.7 | RustFS helm chart to deploy RustFS on kubernetes cluster. |
 | step-certificates | 1.30.1 | An online certificate authority and related tools for secure automated |
 | system-upgrade-controller | 0.7.0 | Kubernetes-native upgrade controller (for nodes) |
