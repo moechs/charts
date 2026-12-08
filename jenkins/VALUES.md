@@ -34,7 +34,7 @@ The following tables list the configurable parameters of the Jenkins chart and t
 | [agent.idleMinutes](./values.yaml#L1211) | int | Allows the Pod to remain active for reuse until the configured number of minutes has passed since the last step was executed on it | `0` |
 | [agent.image.registry](./values.yaml#L1039) | string | Registry to pull the agent jnlp image from | `""` |
 | [agent.image.repository](./values.yaml#L1041) | string | Repository to pull the agent jnlp image from | `"jenkins/inbound-agent"` |
-| [agent.image.tag](./values.yaml#L1043) | string | Tag of the image to pull | `"3396.ve02b_5cde31b_2-5-jdk25"` |
+| [agent.image.tag](./values.yaml#L1043) | string | Tag of the image to pull | `"3398.v6017b_7079644-1-jdk25"` |
 | [agent.imagePullSecretName](./values.yaml#L1050) | string | Name of the secret to be used to pull the image | `nil` |
 | [agent.inheritYamlMergeStrategy](./values.yaml#L1230) | bool | Controls whether the defined yaml merge strategy will be inherited if another defined pod template is configured to inherit from the current one | `false` |
 | [agent.instanceCap](./values.yaml#L1194) | int | Max number of agents to launch for this type of agent | `2147483647` |
@@ -320,8 +320,8 @@ The following tables list the configurable parameters of the Jenkins chart and t
 | [networkPolicy.externalAgents.except](./values.yaml#L1399) | list | A list of IP sub-ranges to be excluded from the allowlisted IP range | `[]` |
 | [networkPolicy.externalAgents.ipCIDR](./values.yaml#L1397) | string | The IP range from which external agents are allowed to connect to controller, i.e., 172.17.0.0/16 | `nil` |
 | [networkPolicy.internalAgents.allowed](./values.yaml#L1388) | bool | Allow internal agents (from the same cluster) to connect to controller. Agent pods will be filtered based on PodLabels | `true` |
-| [networkPolicy.internalAgents.namespaceLabels](./values.yaml#L1392) | object | A map of labels (keys/values) that agents namespaces must have to be able to connect to controller | `{}` |
-| [networkPolicy.internalAgents.podLabels](./values.yaml#L1390) | object | A map of labels (keys/values) that agent pods must have to be able to connect to controller | `{}` |
+| [networkPolicy.internalAgents.namespaceLabels](./values.yaml#L1392) | object | A map of labels (keys/values) that agents namespaces must have to be able to connect to controller. Quote values such as `010`, `1.10` or `yes` | `{}` |
+| [networkPolicy.internalAgents.podLabels](./values.yaml#L1390) | object | A map of labels (keys/values) that agent pods must have to be able to connect to controller. Quote values such as `010`, `1.10` or `yes` | `{}` |
 | [persistence.accessMode](./values.yaml#L1354) | string | The PVC access mode | `"ReadWriteOnce"` |
 | [persistence.annotations](./values.yaml#L1350) | object | Annotations for the PVC | `{}` |
 | [persistence.dataSource](./values.yaml#L1360) | object | Existing data source to clone PVC from | `{}` |

@@ -27,7 +27,7 @@ spec:
   updateStrategy:
 {{ toYaml .Values.controller.updateStrategy | indent 4 }}
   {{- end }}
-  {{- if .Values.controller.revisionHistoryLimit }}
+  {{- if not (kindIs "invalid" .Values.controller.revisionHistoryLimit) }}
   revisionHistoryLimit: {{ .Values.controller.revisionHistoryLimit }}
   {{- end }}
   template:
@@ -233,7 +233,7 @@ spec:
                   name: {{ if .Values.controller.httpsKeyStore.jenkinsHttpsJksPasswordSecretName }} {{ .Values.controller.httpsKeyStore.jenkinsHttpsJksPasswordSecretName }} {{ else if .Values.controller.httpsKeyStore.jenkinsHttpsJksSecretName }} {{ .Values.controller.httpsKeyStore.jenkinsHttpsJksSecretName }} {{ else }} {{ template "jenkins.fullname" . }}-https-jks  {{ end }}
                   key: "{{ .Values.controller.httpsKeyStore.jenkinsHttpsJksPasswordSecretKey }}"
             {{- else }}
-              value: {{ .Values.controller.httpsKeyStore.password }}
+              value: {{ .Values.controller.httpsKeyStore.password | quote }}
             {{- end }}
             {{- end }}
 

@@ -12,6 +12,46 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
+## 5.14.21
+
+Update `jenkins/inbound-agent` to version `3398.v6017b_7079644-1-jdk25`
+
+## 5.14.20
+
+Update `jenkins/inbound-agent` to version `3396.ve02b_5cde31b_2-6-jdk25`
+
+## 5.14.19
+
+Quote `agent.args` and the `args` of `agent.additionalContainers` in the generated JCasC configuration. A value containing a double quote, such as `echo "hello"`, made the configuration invalid YAML, and a backslash was read as a YAML escape. Values are now passed through as written, so if you escaped quotes or backslashes in these values yourself to work around this, remove that escaping.
+
+## 5.14.18
+
+Render `agent.envVars` values that are numbers or booleans. A value such as `20240101` or `false` made the whole chart fail with `wrong type for value; expected string`, because the value went through `tpl`, which only takes text. Numbers and booleans are now written as strings, and numbers keep their digits. A number too large to keep its digits, such as `18446744073709551615`, fails with a message asking to quote it.
+
+## 5.14.17
+
+Let `agent.additionalContainers` set `alwaysPullImage` and `TTYEnabled` to `false` when the agent sets them to `true`. Before, a `false` on the container was replaced by the agent's value. A container that does not set them still takes the agent's values.
+
+## 5.14.16
+
+Quote `controller.httpsKeyStore.password` when `controller.httpsKeyStore.disableSecretMount` is set, so the keystore password goes to the controller as the exact string from the values. Before, it was rendered without quotes: a password such as `"123456"` became a number, which makes the StatefulSet invalid, and a password containing a space followed by `#` was cut off at the `#`.
+
+## 5.14.15
+
+Create the agent NetworkPolicy in `agent.namespace`. With `networkPolicy.enabled` and agents in another namespace, the policy that denies ingress to agent pods was created in the controller's namespace, where it selects no pods, so it did not apply to the agents. Without `agent.namespace` the policy stays in the release namespace as before.
+
+## 5.14.14
+
+Render templates in the `jenkinsUrl` of `agent.additionalContainers` with the chart context. A value such as `http://{{ .Release.Name }}-jenkins:8080` made the chart fail with a nil pointer error, because the template was rendered with the container as its context. The URL is now also quoted, like the default `JENKINS_URL`.
+
+## 5.14.13
+
+Render `controller.revisionHistoryLimit: 0`. The value was dropped because `0` counts as empty in the template, so the StatefulSet kept the Kubernetes default of 10 old revisions instead of none. Leaving the value unset still leaves the field out.
+
+## 5.14.12
+
+Quote the keys and values of `networkPolicy.internalAgents.podLabels` and `networkPolicy.internalAgents.namespaceLabels` in the controller NetworkPolicy. A value such as `"true"` or `1` was rendered as a boolean or a number, and a value left empty as null, which makes the NetworkPolicy invalid, because Kubernetes label values must be strings. Numbers such as `20240101` keep their digits, and a label left empty (`null`) is left out. If no namespace label has a value, the namespace selector is left out too, as with an empty `namespaceLabels`, because an empty selector would match every namespace. Quote any value whose exact text matters, such as `010`, `0x1F`, `1.10` or `yes`, because YAML reads it as a different number or as a boolean. A map or a list as a value, or a number that cannot be written exactly, such as `1e21`, now fails with a clear message.
+
 ## 5.14.11
 
 Render templates in the hostnames of the controller HTTPRoute, as the Ingress already does. With `controller.httpRoute.reuseIngressConfiguration: true` and for example `controller.ingress.hostName: "{{ .Release.Name }}.example.com"`, the HTTPRoute got the literal text `{{ .Release.Name }}.example.com` as its hostname, while the Ingress got the release name. `controller.httpRoute.hostnames` can now use templates too. A hostname that is empty after rendering now fails with a clear message, because an HTTPRoute without hostnames would match every hostname of its Gateway.
