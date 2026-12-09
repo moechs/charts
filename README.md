@@ -18,19 +18,19 @@
 | external-secrets | 2.15.0 | External secrets management for Kubernetes |
 | forgejo | 17.3.3 | Forgejo Helm chart for Kubernetes |
 | gitea | 12.7.0 | Gitea Helm chart for Kubernetes |
-| gitlab | 10.6.3 | GitLab is the most comprehensive AI-powered DevSecOps Platform. |
-| grafana | 14.7.1 | The leading tool for querying and visualizing time series and metrics. |
+| gitlab | 10.6.4 | GitLab is the most comprehensive AI-powered DevSecOps Platform. |
+| grafana | 14.8.0 | The leading tool for querying and visualizing time series and metrics. |
 | haproxy-ingress | 0.16.4 | Ingress controller for HAProxy loadbalancer |
-| harbor | 1.19.5 | An open source trusted cloud native registry that stores, signs, and |
+| harbor | 1.20.0 | An open source trusted cloud native registry that stores, signs, and |
 | headlamp | 0.46.0 | Headlamp is an easy-to-use and extensible Kubernetes web UI. |
 | higress | 2.2.8 | Helm chart for deploying Higress gateways |
 | imgproxy | 1.1.0 | A fast and secure standalone server for resizing and converting remote |
 | ingress-nginx | 4.15.1 | Ingress controller for Kubernetes using NGINX as a reverse proxy and |
-| jenkins | 5.14.21 | 'Jenkins - Build great things at any scale! As the leading open source |
+| jenkins | 5.14.25 | 'Jenkins - Build great things at any scale! As the leading open source |
 | jira | 2.0.22 | A chart for installing Jira Data Center on Kubernetes |
 | jumpserver | v5.3.0 | A Helm chart for Deploying Jumpserver on Kubernetes |
 | kafka | 32.5.0 | Apache Kafka is a distributed streaming platform designed to build real-time |
-| kube-prometheus-stack | 94.5.0 | kube-prometheus-stack collects Kubernetes manifests, Grafana dashboards, |
+| kube-prometheus-stack | 94.6.0 | kube-prometheus-stack collects Kubernetes manifests, Grafana dashboards, |
 | kube-starrocks | 1.11.8 | kube-starrocks includes two subcharts, operator and starrocks |
 | kubetail | 0.26.0 | General-purpose logging dashboard for Kubernetes |
 | lobe-chat | 1.143.3 | A Helm chart for deploying lobe-chat on Kubernetes |
@@ -46,12 +46,12 @@
 | nui | 0.1.6 | NATS Free and open source UI |
 | ollama | 1.96.0 | Get up and running with large language models locally. |
 | onedev | 11.9.0 | All-In-One DevOps Platform |
-| open-webui | 18.5.0 | "Open WebUI |
+| open-webui | 19.0.0 | "Open WebUI |
 | opencost | 2.5.35 | OpenCost and OpenCost UI |
 | openebs | 4.6.2 | Containerized Attached Storage for Kubernetes |
 | openldap-stack-ha | 4.3.3 | Community developed LDAP software |
 | openldap | 2.0.4 | Community developed LDAP software |
-| openobserve-collector | 0.10.0 | An opinionated installation of OTEL Collector for OpenObserve |
+| openobserve-collector | 0.10.1 | An opinionated installation of OTEL Collector for OpenObserve |
 | openobserve-standalone | 1.1.11 | Logs, Metrics and Traces, Dashboards, RUM, Error tracking, Session replay |
 | openobserve | 1.1.15 | Logs, Metrics and Traces, Dashboards, RUM, Error tracking, Session replay |
 | openspeedtest | 2.0.6 | SpeedTest by OpenSpeedTest |
@@ -59,20 +59,20 @@
 | photoprism | 1.4.8 | A Photoprism Helm chart for Kubernetes |
 | phpmyadmin | 20.0.1 | phpMyAdmin is a free software tool written in PHP, intended to handle |
 | postgresql | 18.2.0 | PostgreSQL (Postgres) is an open source object-relational database known |
-| prometheus-blackbox-exporter | 12.1.0 | Prometheus Blackbox Exporter |
+| prometheus-blackbox-exporter | 12.1.1 | Prometheus Blackbox Exporter |
 | prometheus-pushgateway | 3.11.2 | A Helm chart for prometheus pushgateway |
 | prometheus-smartctl-exporter | 0.20.1 | A Helm chart for Kubernetes |
 | rancher | 2.16.0 | Install Rancher Server to manage Kubernetes clusters across providers. |
 | redis | 24.2.0 | Redis(R) is an open source, advanced key-value store. It is often referred |
 | rook-ceph-cluster | 1.21.3 | Manages a single Ceph cluster namespace for Rook |
-| rook-ceph | 1.21.3 | File, Block, and Object Storage Services for your Cloud-Native Environment |
+| rook-ceph | v1.21.3 | File, Block, and Object Storage Services for your Cloud-Native Environment |
 | rustfs | 1.0.7 | RustFS helm chart to deploy RustFS on kubernetes cluster. |
 | step-certificates | 1.30.1 | An online certificate authority and related tools for secure automated |
 | system-upgrade-controller | 0.7.0 | Kubernetes-native upgrade controller (for nodes) |
 | tigera-operator | v3.33.1 | Installs the Tigera operator for Calico |
 | traefik | 43.1.0 | A Traefik based Kubernetes ingress controller |
 | uptime-kuma | 4.2.0 | A self-hosted Monitoring tool like "Uptime-Robot". |
-| valkey | 1.1.0 | Valkey, an open source, high-performance in-memory datastore |
+| valkey | 1.1.1 | Valkey, an open source, high-performance in-memory datastore |
 | vault | 0.35.0 | Official HashiCorp Vault Chart |
 | vector | 0.63.0 | Helm chart for Vector, a lightweight, ultra-fast tool for building observability |
 | victoria-logs-agent | 0.2.12 | VictoriaLogs Agent - accepts logs from various protocols and replicates |
