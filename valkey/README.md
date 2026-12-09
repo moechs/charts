@@ -1,6 +1,6 @@
 # valkey
 
-![Version: 1.1.0](https://img.shields.io/badge/Version-1.1.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 9.2.1](https://img.shields.io/badge/AppVersion-9.2.1-informational?style=flat-square)
+![Version: 1.1.1](https://img.shields.io/badge/Version-1.1.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 9.2.2](https://img.shields.io/badge/AppVersion-9.2.2-informational?style=flat-square)
 
 Valkey, an open source, high-performance in-memory datastore
 
@@ -10,7 +10,7 @@ Valkey, an open source, high-performance in-memory datastore
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | raven |  | <https://github.com/mk-raven> |
 | sgissi |  | <https://github.com/sgissi> |
@@ -63,7 +63,7 @@ helm install valkey valkey/valkey
 
 ### Replicated
 
-One primary and two replicas by default. Replication requires persistent storage.
+- One primary and two replicas by default. Replication requires persistent storage.
 
 ```bash
 helm install valkey valkey/valkey \
@@ -478,6 +478,24 @@ extraConfig: |
   include /extra-conf/valkey.conf
 ```
 
+### Valkey Bundle
+
+To load the modules shipped in the `valkey/valkey-bundle` image, add them with `extraConfig`.
+The chart starts Valkey with its own generated `valkey.conf`, so the image's default `loadmodule` lines are not applied:
+
+```yaml
+image:
+  repository: valkey/valkey-bundle
+
+extraConfig: |
+  loadmodule /usr/lib/valkey/libjson.so
+  loadmodule /usr/lib/valkey/libvalkey_bloom.so
+  loadmodule /usr/lib/valkey/libsearch.so
+  loadmodule /usr/lib/valkey/libvalkey_ldap.so
+```
+
+Check what is loaded with `valkey-cli MODULE LIST`.
+
 ## Cluster Mode
 
 This chart does not support Valkey cluster mode.
@@ -522,7 +540,7 @@ Use the `valkey-operator` and `valkey-resources` charts in this repository inste
 | haproxy.image.pullPolicy | string | `"IfNotPresent"` |  |
 | haproxy.image.registry | string | `"docker.io"` |  |
 | haproxy.image.repository | string | `"haproxy"` |  |
-| haproxy.image.tag | string | `"3.2-alpine"` |  |
+| haproxy.image.tag | string | `"3.4.7-alpine"` |  |
 | haproxy.nodeSelector | string | `nil` |  |
 | haproxy.podAnnotations | object | `{}` |  |
 | haproxy.podDisruptionBudget.enabled | bool | `false` |  |

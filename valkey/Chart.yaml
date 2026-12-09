@@ -10,7 +10,7 @@ annotations:
     - name: valkey
       image: docker.io/valkey/valkey:9.2.1
     - name: haproxy
-      image: docker.io/haproxy:3.2-alpine
+      image: docker.io/haproxy:3.4.7-alpine
     - name: redis-exporter
       image: ghcr.io/oliver006/redis_exporter:v1.88.0
   artifacthub.io/license: BSD-3-Clause
@@ -18,7 +18,7 @@ annotations:
     - name: Upgrading from 0.x
       url: https://github.com/valkey-io/valkey-helm/blob/main/valkey/UPGRADE.md
 apiVersion: v2
-appVersion: 9.2.1
+appVersion: 9.2.2
 description: Valkey, an open source, high-performance in-memory datastore
 home: https://valkey.io/valkey-helm/
 icon: https://dyltqmyl993wv.cloudfront.net/assets/stacks/valkey/img/valkey-stack-220x234.png
@@ -40,4 +40,4 @@ sources:
 - https://github.com/valkey-io/valkey-helm.git
 - https://valkey.io
 type: application
-version: 1.1.0
+version: 1.1.1
