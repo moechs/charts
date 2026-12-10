@@ -12,6 +12,22 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
+## 5.14.29
+
+Accept a numeric `controller.admin.password` or `controller.admin.username`. Before, `--set controller.admin.password=1234` failed with `wrong type for value; expected string; got int64`.
+
+## 5.14.28
+
+Render `resources.limits.ephemeralStorage` and `resources.requests.ephemeralStorage` for `agent.additionalContainers`. Before, these values were ignored for additional containers. A container without its own `resources` now also inherits the agent's ephemeral storage, as it already did for CPU and memory.
+
+## 5.14.27
+
+Allow `agent.resources`, `agent.resources.limits` or `agent.resources.requests` to be set to `null` to drop the chart defaults. Before, the chart failed with `nil pointer evaluating interface {}.cpu`.
+
+## 5.14.26
+
+Update `git` to version `5.11.1`
+
 ## 5.14.25
 
 Update `configuration-as-code` to version `2158.v19094c26f825`

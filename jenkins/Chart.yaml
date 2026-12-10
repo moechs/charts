@@ -1,7 +1,7 @@
 annotations:
   artifacthub.io/category: integration-delivery
   artifacthub.io/changes: |
-    - Update `configuration-as-code` to version `2158.v19094c26f825`
+    - Accept a numeric `controller.admin.password` or `controller.admin.username`. Before, `--set controller.admin.password=1234` failed with `wrong type for value; expected string; got int64`.
   artifacthub.io/images: |
     - name: jenkins
       image: docker.io/jenkins/jenkins:2.580.3-jdk25
@@ -46,4 +46,4 @@ sources:
 - https://github.com/maorfr/kube-tasks
 - https://github.com/jenkinsci/configuration-as-code-plugin
 type: application
-version: 5.14.25
+version: 5.14.29
