@@ -1,7 +1,9 @@
 annotations:
   artifacthub.io/category: monitoring-logging
   artifacthub.io/changes: |
-    - bump VictoriaLogs version to [v1.55.0](https://github.com/VictoriaMetrics/VictoriaLogs/releases/tag/v1.55.0).
+    - bump VictoriaLogs version to [v1.56.0](https://github.com/VictoriaMetrics/VictoriaLogs/releases/tag/v1.56.0).
+    - exposed the existing `useLegacyNaming` option in `values.yaml` with its current default (`true`) and documented it. Previously it could be set, but wasn't listed in values. When set to `false`, resource names and labels follow the VictoriaMetrics operator convention (e.g. `<type>-<release>` names).
+    - bump common chart version 0.4.5 -> 0.4.7
   artifacthub.io/license: Apache-2.0
   artifacthub.io/links: |
     - name: Sources
@@ -20,7 +22,7 @@ annotations:
     Chart documentation is available [here](https://docs.victoriametrics.com/helm/victoria-logs-single/).
     Changelog is [here](https://docs.victoriametrics.com/helm/victoria-logs-single/changelog/).
 apiVersion: v2
-appVersion: v1.55.0
+appVersion: v1.56.0
 dependencies:
 - condition: vector.enabled
   name: vector
@@ -44,4 +46,4 @@ name: victoria-logs-single
 sources:
 - https://github.com/VictoriaMetrics/helm-charts
 type: application
-version: 0.13.14
+version: 0.13.15
