@@ -1,7 +1,7 @@
 annotations:
   artifacthub.io/category: integration-delivery
   artifacthub.io/changes: |
-    - Accept a numeric `controller.admin.password` or `controller.admin.username`. Before, `--set controller.admin.password=1234` failed with `wrong type for value; expected string; got int64`.
+    - Skip `controller.JCasC.configScripts` entries set to `null` or `""` when `controller.sidecars.configAutoReload.enabled` is `false`, as the chart already does when auto-reload is enabled. Before, a `null` entry, for example one that removes a script defined in another values file, failed with `wrong type for value; expected string; got interface {}`, and an `""` entry was written as an empty JCasC file.
   artifacthub.io/images: |
     - name: jenkins
       image: docker.io/jenkins/jenkins:2.580.3-jdk25
@@ -46,4 +46,4 @@ sources:
 - https://github.com/maorfr/kube-tasks
 - https://github.com/jenkinsci/configuration-as-code-plugin
 type: application
-version: 5.14.29
+version: 5.14.30
