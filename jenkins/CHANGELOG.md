@@ -12,6 +12,42 @@ Use the following links to reference issues, PRs, and commits prior to v2.6.0.
 The changelog until v1.5.7 was auto-generated based on git commits.
 Those entries include a reference to the git commit to be able to get more details.
 
+## 5.15.8
+
+Fail with a clear message when `controller.httpsKeyStore.enable` is set without `jenkinsKeyStoreBase64Encoded` or `jenkinsHttpsJksSecretName`. Before, the chart failed with `invalid value; expected string`.
+
+## 5.15.7
+
+Remove the unused `controller.sidecars.configAutoReload.sshTcpPort` value. The auto-reload sidecar reloads the configuration over HTTP, and no template has read this value since the reload stopped using SSH, so setting it had no effect.
+
+## 5.15.6
+
+Update `configuration-as-code` to version `2159.v4a_925a_cdd76d`
+
+## 5.15.5
+
+Pass `agent.addMasterProxyEnvVars` on to the clouds in `additionalClouds`. Before, only the default cloud rendered it, so agents on additional clouds never got the controller proxy environment variables.
+
+## 5.15.4
+
+Lowercase the `controller.JCasC.configScripts` key in the generated ConfigMap name. Before, a camelCase key such as `unclassifiedCasc` gave a ConfigMap name that Kubernetes rejects.
+
+## 5.15.3
+
+Add `extraLabels` to the `securityrealm` and `authorizationstrategy` JCasC ConfigMaps, which are created when `controller.JCasC.defaultConfig` is `false`. These two ConfigMaps now get the same labels as the other resources of the chart, so their `helm.sh/chart` label also follows `nameOverride`.
+
+## 5.15.2
+
+Create the Google Managed Prometheus `PodMonitoring` in the Jenkins namespace. A `PodMonitoring` only selects pods in its own namespace, so when `controller.googlePodMonitor.serviceMonitorNamespace` pointed at another namespace, it found no Jenkins pods and nothing was scraped. That setting is no longer used.
+
+## 5.15.1
+
+Use the first `controller.httpRoute.hostnames` entry that is not a wildcard for the Jenkins URL when the controller is reached only through an HTTPRoute. Before, without an Ingress host or an OpenShift Route, the URL in the JCasC location settings fell back to the internal service URL, such as `http://my-release-jenkins:8080`. The URL uses `http` unless `controller.jenkinsUrlProtocol` is set, as for an Ingress without TLS, so set it to `https` when the Gateway terminates TLS.
+
+## 5.15.0
+
+Enable active container mode (`activeContainers`) by default on the Kubernetes cloud so `container` steps on Linux nodes run via the Remoting channel instead of WebSocket exec through the Kubernetes API server. Set `agent.activeContainers` to `false` to disable it.
+
 ## 5.14.30
 
 Skip `controller.JCasC.configScripts` entries set to `null` or `""` when `controller.sidecars.configAutoReload.enabled` is `false`, as the chart already does when auto-reload is enabled. Before, a `null` entry, for example one that removes a script defined in another values file, failed with `wrong type for value; expected string; got interface {}`, and an `""` entry was written as an empty JCasC file.

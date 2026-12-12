@@ -124,6 +124,26 @@ Returns "true" if persistence.volumes brings its own volume called jenkins-home
 {{- end -}}
 
 {{/*
+Returns the first HTTPRoute hostname that names a host, rendered like in the HTTPRoute,
+or nothing. A wildcard such as *.example.com only matches hosts, so it is skipped.
+*/}}
+{{- define "jenkins.httpRoute.host" -}}
+{{- if and .Values.controller.httpRoute.enabled (not .Values.controller.httpRoute.reuseIngressConfiguration) -}}
+{{- $host := "" -}}
+{{- range .Values.controller.httpRoute.hostnames -}}
+{{- /* the same values the HTTPRoute accepts: anything but a map, a list or null, as text */ -}}
+{{- if and (not $host) (not (kindIs "invalid" .)) (not (kindIs "map" .)) (not (kindIs "slice" .)) -}}
+{{- $candidate := tpl (toString .) $ | trim -}}
+{{- if not (hasPrefix "*" $candidate) -}}
+{{- $host = $candidate -}}
+{{- end -}}
+{{- end -}}
+{{- end -}}
+{{- $host -}}
+{{- end -}}
+{{- end -}}
+
+{{/*
 Returns the Jenkins URL
 */}}
 {{- define "jenkins.url" -}}
@@ -138,6 +158,9 @@ Returns the Jenkins URL
     {{- end }}
   {{- else if and .Values.controller.route.enabled .Values.controller.route.path }}
       {{- default "https" .Values.controller.jenkinsUrlProtocol }}://{{ .Values.controller.route.path }}{{ default "" .Values.controller.jenkinsUriPrefix }}
+  {{- else if include "jenkins.httpRoute.host" . }}
+      {{- /* http unless jenkinsUrlProtocol says otherwise, as for an Ingress without TLS */}}
+      {{- default "http" .Values.controller.jenkinsUrlProtocol }}://{{ include "jenkins.httpRoute.host" . }}{{ default "" .Values.controller.jenkinsUriPrefix }}
   {{- else }}
       {{- default "http" .Values.controller.jenkinsUrlProtocol }}://{{ template "jenkins.fullname" . }}:{{.Values.controller.servicePort}}{{ default "" .Values.controller.jenkinsUriPrefix }}
   {{- end}}
@@ -258,6 +281,7 @@ jenkins:
       {{- if .Values.agent.useJenkinsProxy }}
       useJenkinsProxy: true
       {{- end }}
+      activeContainers: {{ .Values.agent.activeContainers }}
       maxRequestsPerHostStr: {{ .Values.agent.maxRequestsPerHostStr | quote }}
       retentionTimeout: {{ .Values.agent.retentionTimeout | quote }}
       waitForPodSec: {{ .Values.agent.waitForPodSec | quote }}
@@ -383,6 +407,7 @@ jenkins:
       {{- if .Values.agent.useJenkinsProxy }}
       useJenkinsProxy: true
       {{- end }}
+      activeContainers: {{ .Values.agent.activeContainers }}
       maxRequestsPerHostStr: {{ .Values.agent.maxRequestsPerHostStr | quote }}
       retentionTimeout: {{ .Values.agent.retentionTimeout | quote }}
       waitForPodSec: {{ .Values.agent.waitForPodSec | quote }}
@@ -398,6 +423,7 @@ jenkins:
       serverCertificate: |-
         {{- . | trim | nindent 8 }}
       {{- end }}
+      addMasterProxyEnvVars: {{ .Values.agent.addMasterProxyEnvVars | default false }}
       credentialsId: "{{ .Values.credentialsId }}"
       {{- if .Values.agent.enabled }}
       podLabels:
