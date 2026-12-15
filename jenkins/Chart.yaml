@@ -1,7 +1,7 @@
 annotations:
   artifacthub.io/category: integration-delivery
   artifacthub.io/changes: |
-    - Document why the admin password changes on every render with Kustomize or Argo CD, and how to keep it stable with `controller.admin.existingSecret` or `controller.admin.password`.
+    - Update `kubernetes` to version `4565.v6759d0070e3d`
   artifacthub.io/images: |
     - name: jenkins
       image: docker.io/jenkins/jenkins:2.580.3-jdk25
@@ -46,4 +46,4 @@ sources:
 - https://github.com/maorfr/kube-tasks
 - https://github.com/jenkinsci/configuration-as-code-plugin
 type: application
-version: 5.15.10
+version: 5.15.11
