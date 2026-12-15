@@ -18,7 +18,7 @@
 | external-secrets | 2.15.0 | External secrets management for Kubernetes |
 | forgejo | 17.3.4 | Forgejo Helm chart for Kubernetes |
 | gitea | 12.7.0 | Gitea Helm chart for Kubernetes |
-| gitlab | 10.6.4 | GitLab is the most comprehensive AI-powered DevSecOps Platform. |
+| gitlab | 10.6.5 | GitLab is the most comprehensive AI-powered DevSecOps Platform. |
 | grafana | 15.0.0 | The leading tool for querying and visualizing time series and metrics. |
 | haproxy-ingress | 0.16.4 | Ingress controller for HAProxy loadbalancer |
 | harbor | 1.20.0 | An open source trusted cloud native registry that stores, signs, and |
@@ -26,15 +26,15 @@
 | higress | 2.2.8 | Helm chart for deploying Higress gateways |
 | imgproxy | 1.1.0 | A fast and secure standalone server for resizing and converting remote |
 | ingress-nginx | 4.15.1 | Ingress controller for Kubernetes using NGINX as a reverse proxy and |
-| jenkins | 5.15.10 | 'Jenkins - Build great things at any scale! As the leading open source |
+| jenkins | 5.15.11 | 'Jenkins - Build great things at any scale! As the leading open source |
 | jira | 2.0.22 | A chart for installing Jira Data Center on Kubernetes |
 | jumpserver | v5.3.0 | A Helm chart for Deploying Jumpserver on Kubernetes |
 | kafka | 32.5.0 | Apache Kafka is a distributed streaming platform designed to build real-time |
-| kube-prometheus-stack | 96.2.1 | kube-prometheus-stack collects Kubernetes manifests, Grafana dashboards, |
+| kube-prometheus-stack | 96.2.2 | kube-prometheus-stack collects Kubernetes manifests, Grafana dashboards, |
 | kube-starrocks | 1.11.8 | kube-starrocks includes two subcharts, operator and starrocks |
 | kubetail | 0.26.0 | General-purpose logging dashboard for Kubernetes |
 | lobe-chat | 1.143.3 | A Helm chart for deploying lobe-chat on Kubernetes |
-| longhorn | 1.13.0 | Longhorn is a distributed block storage system for Kubernetes. |
+| longhorn | 1.13.1 | Longhorn is a distributed block storage system for Kubernetes. |
 | mailu | 2.8.0 | This chart installs the Mailu mail system on Kubernetes |
 | minio | 17.0.22 | MinIO(R) is an object storage server, compatible with Amazon S3 cloud |
 | mongodb | 18.1.20 | MongoDB(R) is a relational open source NoSQL database. Easy to use, it |
@@ -52,8 +52,8 @@
 | openldap-stack-ha | 4.3.3 | Community developed LDAP software |
 | openldap | 2.0.4 | Community developed LDAP software |
 | openobserve-collector | 0.11.0 | An opinionated installation of OTEL Collector for OpenObserve |
-| openobserve-standalone | 1.1.11 | Logs, Metrics and Traces, Dashboards, RUM, Error tracking, Session replay |
-| openobserve | 1.1.15 | Logs, Metrics and Traces, Dashboards, RUM, Error tracking, Session replay |
+| openobserve-standalone | 1.1.15 | Logs, Metrics and Traces, Dashboards, RUM, Error tracking, Session replay |
+| openobserve | 1.1.25 | Logs, Metrics and Traces, Dashboards, RUM, Error tracking, Session replay |
 | openspeedtest | 2.0.6 | SpeedTest by OpenSpeedTest |
 | pgadmin4 | 1.62.0 | pgAdmin4 is a web based administration tool for PostgreSQL database |
 | photoprism | 1.4.8 | A Photoprism Helm chart for Kubernetes |
@@ -65,7 +65,7 @@
 | rancher | 2.16.0 | Install Rancher Server to manage Kubernetes clusters across providers. |
 | redis | 24.2.0 | Redis(R) is an open source, advanced key-value store. It is often referred |
 | rook-ceph-cluster | v1.21.4 | Manages a single Ceph cluster namespace for Rook |
-| rook-ceph | 1.21.4 | File, Block, and Object Storage Services for your Cloud-Native Environment |
+| rook-ceph | v1.21.4 | File, Block, and Object Storage Services for your Cloud-Native Environment |
 | rustfs | 1.0.7 | RustFS helm chart to deploy RustFS on kubernetes cluster. |
 | step-certificates | 1.30.1 | An online certificate authority and related tools for secure automated |
 | system-upgrade-controller | 0.7.0 | Kubernetes-native upgrade controller (for nodes) |
@@ -74,7 +74,7 @@
 | uptime-kuma | 4.2.0 | A self-hosted Monitoring tool like "Uptime-Robot". |
 | valkey | 1.1.1 | Valkey, an open source, high-performance in-memory datastore |
 | vault | 0.35.0 | Official HashiCorp Vault Chart |
-| vector | 0.63.0 | Helm chart for Vector, a lightweight, ultra-fast tool for building observability |
+| vector | 0.64.0 | Helm chart for Vector, a lightweight, ultra-fast tool for building observability |
 | victoria-logs-agent | 0.2.13 | VictoriaLogs Agent - accepts logs from various protocols and replicates |
 | victoria-logs-cluster | 0.2.14 | The VictoriaLogs cluster Helm chart deploys VictoriaLogs cluster database |
 | victoria-logs-collector | 0.3.11 | VictoriaLogs Collector - collects logs from Kubernetes containers and |
