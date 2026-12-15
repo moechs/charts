@@ -1,6 +1,6 @@
 # Vector
 
-![Version: 0.63.0](https://img.shields.io/badge/Version-0.63.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 0.63.0-distroless-libc](https://img.shields.io/badge/AppVersion-0.63.0--distroless--libc-informational?style=flat-square)
+![Version: 0.64.0](https://img.shields.io/badge/Version-0.64.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 0.64.0-distroless-libc](https://img.shields.io/badge/AppVersion-0.64.0--distroless--libc-informational?style=flat-square)
 
 [Vector](https://vector.dev/) is a high-performance, end-to-end observability data pipeline that puts you in control of your observability data. Collect, transform, and route all your logs, metrics, and traces to any vendors you want today and any other vendors you may want tomorrow. Vector enables dramatic cost reduction, novel data enrichment, and data security where you need it, not where is most convenient for your vendors.
 
@@ -111,6 +111,23 @@ customConfig:
         source: |-
           {{ print "{{ source_type }}" }}
 ```
+
+### Rolling Vector with a parent-managed ConfigMap
+
+Offline `helm template` cannot look up `existingConfigMaps` for `rollWorkload`. Put the Vector
+configuration in `global.vectorConfig` so the parent can write it to the ConfigMap with `toYaml`
+and the subchart can hash the same content in its Pod template.
+
+```yaml
+vector:
+  existingConfigMaps: [vector-config]
+  dataDir: /vector-data-dir
+  podAnnotations:
+    example.com/vector-config-checksum: '{{ toYaml .Values.global.vectorConfig | sha256sum }}'
+```
+
+Applying the updated Pod template triggers a rollout with a rolling update strategy.
+See the example [parent values](examples/parent-configmap/values.yaml) and [ConfigMap template](examples/parent-configmap/templates/configmap.yaml).
 
 ### API exposure and health probes
 
@@ -227,7 +244,7 @@ helm install <RELEASE_NAME> \
 | replicas | int | `1` | Specify the number of Pods to create. Valid for the "Aggregator" and "Stateless-Aggregator" roles. |
 | resources | object | `{}` | Set Vector resource requests and limits. |
 | role | string | `"Aggregator"` | [Role](https://vector.dev/docs/setup/deployment/roles/) for this Vector instance, valid options are: "Agent", "Aggregator", and "Stateless-Aggregator" (case-insensitive). Invalid values are rejected. |
-| rollWorkload | bool | `true` | Add a checksum of the generated ConfigMap to workload annotations. |
+| rollWorkload | bool | `true` | Add config checksums to the Pod template. Hashing `existingConfigMaps` uses a live lookup. For offline renders, see [parent-managed ConfigMaps](#rolling-vector-with-a-parent-managed-configmap). |
 | rollWorkloadExtraObjects | bool | `false` | Add a checksum of the generated ExtraObjects to workload annotations. |
 | rollWorkloadSecrets | bool | `false` | Add a checksum of the generated Secret to workload annotations. |
 | secrets.annotations | object | `{}` | Set annotations on Vector Secrets. |
