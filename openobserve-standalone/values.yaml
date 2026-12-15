@@ -85,6 +85,18 @@ headless:
   service:
     annotations: {}
 
+# ZO_REPORT_SERVER_SECRET from a Secret you manage instead of the one the chart creates.
+# Without it the chart generates the value and reads it back with `lookup` on later upgrades.
+# `helm template`, and tools that render with it such as Argo CD, have no
+# `lookup`, so every render gets a new random value, and its checksum annotation restarts the
+# pods that read it on every sync. Name a Secret in the release namespace with the key
+# ZO_REPORT_SERVER_SECRET here: the chart then creates no Secret of its own and sets no
+# checksum for it, so restart the pods yourself when you rotate the value.
+# Do not name the chart's own <fullname>-report-server Secret: the chart stops rendering it, so Helm
+# deletes it on that upgrade and the pods that read it fail to start.
+reportServerSecret:
+  existingSecret: ""
+
 # Credentials for authentication
 auth:
   # Either specify root user credentials here, or use an existing secret.
@@ -99,11 +111,10 @@ auth:
   # MCP authentication for o2ai (optional)
   O2_MCP_USERNAME: "root@example.com" # MCP authentication username
   O2_MCP_PASSWORD: "Complexpass#123" # MCP authentication password
-  # Shared secret between OpenObserve and o2ai (optional, opt-in). When set, o2ai gets it as O2_INTERNAL_API_SECRET
-  # and rejects sre-rca calls without a matching x-o2-internal-secret header; OpenObserve gets it as O2_AI_INTERNAL_SECRET
-  # and sends that header. Requires an OpenObserve image that sends the header. Generate with: openssl rand -hex 32
+  # Secret shared by OpenObserve and o2ai; empty means helm upgrade generates one once the chart Secret exists, and keeps it.
+  # Set it yourself for a first install, helm template or ArgoCD: see "Internal Secret Between OpenObserve and O2 AI" in the README.
   O2_AI_INTERNAL_SECRET: ""
-  ZO_REPORT_SERVER_SECRET: "" # Shared by OpenObserve and the report server; empty means the chart generates one and keeps it across upgrades
+  ZO_REPORT_SERVER_SECRET: "" # Shared by OpenObserve and the report server; empty means the chart generates one and keeps it across upgrades (see reportServerSecret.existingSecret)
 
   existingRootUserSecret:
     # Existing secret with OpenObserve root user credentials.
@@ -398,6 +409,9 @@ serviceMonitor:
 service:
   type: ClusterIP
   # type: LoadBalancer
+  # With type LoadBalancer both HTTP and internal gRPC (5081) are published. Limit the allowed
+  # client CIDRs here, or use an internal load balancer. Only applied with type LoadBalancer.
+  loadBalancerSourceRanges: []
   http_port: 5080
   # http_nodePort: 30580
   grpc_port: 5081
@@ -575,6 +589,11 @@ gateway:
         # gateways:
         #   - name: eg-external
         #     namespace: custom-namespace
+        #     sectionName: https
+        #   # ListenerSet (or any other parent kind) instead of a Gateway:
+        #   - name: my-listenerset
+        #     group: gateway.networking.k8s.io
+        #     kind: ListenerSet
         #     sectionName: https
         hostnames:
           - "ui.openobserve.ai"
