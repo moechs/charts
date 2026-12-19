@@ -1,5 +1,5 @@
 apiVersion: v2
-appVersion: v2.15.0
+appVersion: v3.0.0
 dependencies:
 - condition: bitwarden-sdk-server.enabled
   name: bitwarden-sdk-server
@@ -11,10 +11,10 @@ icon: https://raw.githubusercontent.com/external-secrets/external-secrets/main/a
 keywords:
 - kubernetes-external-secrets
 - secrets
-kubeVersion: '>= 1.19.0-0'
+kubeVersion: '>= 1.30.0-0'
 maintainers:
 - email: kellinmcavoy@gmail.com
   name: mcavoyk
 name: external-secrets
 type: application
-version: 2.15.0
+version: 3.0.0
