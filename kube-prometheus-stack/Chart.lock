@@ -15,4 +15,4 @@ dependencies:
   repository: oci://ghcr.io/prometheus-community/charts
   version: 0.14.1
 digest: sha256:434ade891e819cbb513270da3f7bdfd6ad6ef773d8a54f466c199309eca68774
-generated: "2026-12-18T22:55:13.078574837Z"
+generated: "2026-12-19T20:35:59.043921146Z"
