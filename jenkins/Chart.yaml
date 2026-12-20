@@ -1,7 +1,9 @@
 annotations:
   artifacthub.io/category: integration-delivery
   artifacthub.io/changes: |
-    - Update `docker.io/kiwigrid/k8s-sidecar` to version `2.18.0`
+    - Stop rendering the `securityRealm` and `authorizationStrategy` ConfigMaps when `controller.JCasC.defaultConfig` is `false` and those values are not set.
+    - Both values now default to unset, and the default config falls back to the same local realm and `loggedInUsersCanDoAnything` strategy as before.
+    - An empty string still leaves them out of the default config.
   artifacthub.io/images: |
     - name: jenkins
       image: docker.io/jenkins/jenkins:2.580.3-jdk25
@@ -46,4 +48,4 @@ sources:
 - https://github.com/maorfr/kube-tasks
 - https://github.com/jenkinsci/configuration-as-code-plugin
 type: application
-version: 5.15.18
+version: 5.15.19
