@@ -26,7 +26,7 @@
 | higress | 2.2.8 | Helm chart for deploying Higress gateways |
 | imgproxy | 1.1.0 | A fast and secure standalone server for resizing and converting remote |
 | ingress-nginx | 4.15.1 | Ingress controller for Kubernetes using NGINX as a reverse proxy and |
-| jenkins | 5.15.19 | 'Jenkins - Build great things at any scale! As the leading open source |
+| jenkins | 5.15.20 | 'Jenkins - Build great things at any scale! As the leading open source |
 | jira | 2.0.22 | A chart for installing Jira Data Center on Kubernetes |
 | jumpserver | v5.3.0 | A Helm chart for Deploying Jumpserver on Kubernetes |
 | kafka | 32.5.0 | Apache Kafka is a distributed streaming platform designed to build real-time |
@@ -51,7 +51,7 @@
 | openebs | 4.6.2 | Containerized Attached Storage for Kubernetes |
 | openldap-stack-ha | 4.3.3 | Community developed LDAP software |
 | openldap | 2.0.4 | Community developed LDAP software |
-| openobserve-collector | 0.11.0 | An opinionated installation of OTEL Collector for OpenObserve |
+| openobserve-collector | 0.12.0 | An opinionated installation of OTEL Collector for OpenObserve |
 | openobserve-standalone | 1.1.15 | Logs, Metrics and Traces, Dashboards, RUM, Error tracking, Session replay |
 | openobserve | 1.1.25 | Logs, Metrics and Traces, Dashboards, RUM, Error tracking, Session replay |
 | openspeedtest | 2.0.6 | SpeedTest by OpenSpeedTest |
@@ -64,8 +64,8 @@
 | prometheus-smartctl-exporter | 0.20.1 | A Helm chart for Kubernetes |
 | rancher | 2.16.0 | Install Rancher Server to manage Kubernetes clusters across providers. |
 | redis | 24.2.0 | Redis(R) is an open source, advanced key-value store. It is often referred |
-| rook-ceph-cluster | 1.21.5 | Manages a single Ceph cluster namespace for Rook |
-| rook-ceph | v1.21.5 | File, Block, and Object Storage Services for your Cloud-Native Environment |
+| rook-ceph-cluster | v1.21.5 | Manages a single Ceph cluster namespace for Rook |
+| rook-ceph | 1.21.5 | File, Block, and Object Storage Services for your Cloud-Native Environment |
 | rustfs | 1.1.0 | RustFS helm chart to deploy RustFS on kubernetes cluster. |
 | step-certificates | 1.31.0 | An online certificate authority and related tools for secure automated |
 | system-upgrade-controller | 0.7.0 | Kubernetes-native upgrade controller (for nodes) |
