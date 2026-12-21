@@ -1,9 +1,7 @@
 annotations:
   artifacthub.io/category: integration-delivery
   artifacthub.io/changes: |
-    - Stop rendering the `securityRealm` and `authorizationStrategy` ConfigMaps when `controller.JCasC.defaultConfig` is `false` and those values are not set.
-    - Both values now default to unset, and the default config falls back to the same local realm and `loggedInUsersCanDoAnything` strategy as before.
-    - An empty string still leaves them out of the default config.
+    - Install `controller.installPlugins` and `controller.additionalPlugins` next to the plugins bundled with `controller.image` when `controller.overwritePluginsFromImage` is `false`. Before, the init container tried to write into the image's read-only plugin folder and failed with `Read-only file system`, so the controller never started. The image's plugin versions win over the versions the installer picks, unless an installed plugin needs a newer version than the image bundles; then the newer version is kept and the init container logs it.
   artifacthub.io/images: |
     - name: jenkins
       image: docker.io/jenkins/jenkins:2.580.3-jdk25
@@ -48,4 +46,4 @@ sources:
 - https://github.com/maorfr/kube-tasks
 - https://github.com/jenkinsci/configuration-as-code-plugin
 type: application
-version: 5.15.19
+version: 5.15.20
