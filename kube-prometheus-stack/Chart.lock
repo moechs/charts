@@ -10,9 +10,9 @@ dependencies:
   version: 6.0.1
 - name: grafana
   repository: oci://ghcr.io/grafana-community/helm-charts
-  version: 15.5.1
+  version: 15.5.3
 - name: prometheus-windows-exporter
   repository: oci://ghcr.io/prometheus-community/charts
   version: 0.14.1
-digest: sha256:e5e8b7e6a5059292ca92322e71c02f8b9c6d668d898809ed690c2a5566cb4272
-generated: "2026-12-22T05:50:11.363389811Z"
+digest: sha256:4fe1b47ff2de2f58f9603c943a10a44070767f524e1aac24460eb89446f6ce79
+generated: "2026-12-23T02:35:30.124419091Z"
