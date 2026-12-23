@@ -1,7 +1,7 @@
 annotations:
   artifacthub.io/category: integration-delivery
   artifacthub.io/changes: |
-    - Install `controller.installPlugins` and `controller.additionalPlugins` next to the plugins bundled with `controller.image` when `controller.overwritePluginsFromImage` is `false`. Before, the init container tried to write into the image's read-only plugin folder and failed with `Read-only file system`, so the controller never started. The image's plugin versions win over the versions the installer picks, unless an installed plugin needs a newer version than the image bundles; then the newer version is kept and the init container logs it.
+    - Keep `org.jenkinsci.plugins.workflow.flow.FlowExecutionList.xml`, `org.jenkinsci.plugins.resourcedisposer.AsyncResourceDisposer.xml` and `org.jenkinsci.plugins.cloudstats.CloudStatistics.xml` when `controller.JCasC.overwriteConfiguration` is `true`. The init container deleted every `*plugins*.xml` file in `JENKINS_HOME`, including these runtime state files, so pipelines that were running when the controller restarted never resumed.
   artifacthub.io/images: |
     - name: jenkins
       image: docker.io/jenkins/jenkins:2.580.3-jdk25
@@ -46,4 +46,4 @@ sources:
 - https://github.com/maorfr/kube-tasks
 - https://github.com/jenkinsci/configuration-as-code-plugin
 type: application
-version: 5.15.20
+version: 5.15.21
