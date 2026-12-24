@@ -1,14 +1,14 @@
 annotations:
   artifacthub.io/category: integration-delivery
   artifacthub.io/changes: |
-    - Keep `org.jenkinsci.plugins.workflow.flow.FlowExecutionList.xml`, `org.jenkinsci.plugins.resourcedisposer.AsyncResourceDisposer.xml` and `org.jenkinsci.plugins.cloudstats.CloudStatistics.xml` when `controller.JCasC.overwriteConfiguration` is `true`. The init container deleted every `*plugins*.xml` file in `JENKINS_HOME`, including these runtime state files, so pipelines that were running when the controller restarted never resumed.
+    - Update `docker.io/kiwigrid/k8s-sidecar` to version `2.18.1`
   artifacthub.io/images: |
     - name: jenkins
       image: docker.io/jenkins/jenkins:2.580.3-jdk25
     - name: k8s-sidecar
-      image: docker.io/kiwigrid/k8s-sidecar:2.18.0
+      image: docker.io/kiwigrid/k8s-sidecar:2.18.1
     - name: inbound-agent
-      image: jenkins/inbound-agent:3398.v6017b_7079644-1-jdk25
+      image: jenkins/inbound-agent:3398.v6017b_7079644-2-jdk25
   artifacthub.io/license: Apache-2.0
   artifacthub.io/links: |
     - name: Chart Source
@@ -46,4 +46,4 @@ sources:
 - https://github.com/maorfr/kube-tasks
 - https://github.com/jenkinsci/configuration-as-code-plugin
 type: application
-version: 5.15.21
+version: 5.15.25
