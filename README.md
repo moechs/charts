@@ -55,7 +55,7 @@
 | openobserve-standalone | 1.3.0 | Logs, Metrics and Traces, Dashboards, RUM, Error tracking, Session replay |
 | openobserve | 1.3.0 | Logs, Metrics and Traces, Dashboards, RUM, Error tracking, Session replay |
 | openspeedtest | 2.0.6 | SpeedTest by OpenSpeedTest |
-| pgadmin4 | 1.62.0 | pgAdmin4 is a web based administration tool for PostgreSQL database |
+| pgadmin4 | 1.63.0 | pgAdmin4 is a web based administration tool for PostgreSQL database |
 | photoprism | 1.4.9 | A Photoprism Helm chart for Kubernetes |
 | phpmyadmin | 20.0.1 | phpMyAdmin is a free software tool written in PHP, intended to handle |
 | postgresql | 18.2.0 | PostgreSQL (Postgres) is an open source object-relational database known |
@@ -64,8 +64,8 @@
 | prometheus-smartctl-exporter | 0.20.1 | A Helm chart for Kubernetes |
 | rancher | 2.16.0 | Install Rancher Server to manage Kubernetes clusters across providers. |
 | redis | 24.2.0 | Redis(R) is an open source, advanced key-value store. It is often referred |
-| rook-ceph-cluster | 1.21.5 | Manages a single Ceph cluster namespace for Rook |
-| rook-ceph | v1.21.5 | File, Block, and Object Storage Services for your Cloud-Native Environment |
+| rook-ceph-cluster | v1.21.5 | Manages a single Ceph cluster namespace for Rook |
+| rook-ceph | 1.21.5 | File, Block, and Object Storage Services for your Cloud-Native Environment |
 | rustfs | 1.1.0 | RustFS helm chart to deploy RustFS on kubernetes cluster. |
 | step-certificates | 1.31.0 | An online certificate authority and related tools for secure automated |
 | system-upgrade-controller | 0.7.0 | Kubernetes-native upgrade controller (for nodes) |
