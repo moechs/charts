@@ -16,11 +16,17 @@ metadata:
   labels:
 {{ include "photoprism.labels" . | indent 4 }}
 data:
-  PHOTOPRISM_DATABASE_DRIVER: {{ .Values.database.driver }}
+  PHOTOPRISM_DATABASE_DRIVER: {{ .Values.database.driver | quote }}
 {{- if .Values.persistence.enabled }}
 {{- with .Values.persistence }}
-  {{ if .originalsPath }}PHOTOPRISM_ORIGINALS_PATH: {{ .originalsPath }}{{ end }}
-  {{ if .importPath    }}PHOTOPRISM_IMPORT_PATH: {{ .importPath }}{{ end }}
-  {{ if .storagePath   }}PHOTOPRISM_STORAGE_PATH: {{ .storagePath }}{{ end }}
+{{- if .originalsPath }}
+  PHOTOPRISM_ORIGINALS_PATH: {{ .originalsPath | quote }}
+{{- end }}
+{{- if .importPath }}
+  PHOTOPRISM_IMPORT_PATH: {{ .importPath | quote }}
+{{- end }}
+{{- if .storagePath }}
+  PHOTOPRISM_STORAGE_PATH: {{ .storagePath | quote }}
+{{- end }}
 {{- end }}
 {{- end }}

@@ -20,3 +20,5 @@
 .idea/
 *.tmproj
 .vscode/
+# Obsolete example values (not compatible with the current chart schema)
+example-values.yaml

@@ -8,60 +8,64 @@ image:
 nameOverride: ""
 fullnameOverride: ""
 
-# Defaults to 'photoprism'
-#adminPassword: ""
-# Use existing secret for Admin password, key 'PHOTOPRISM_ADMIN_PASSWORD'
-#existingSecret:
+#adminPassword: ""   # defaults to 'photoprism'
+#existingSecret: ""  # key: PHOTOPRISM_ADMIN_PASSWORD
 
-# Available properties can be discovered by running the command:
-#   photoprism config
-# The sample docker-compose.yml file in the PhotoPrism git repo
-#  is also a good place to look:
-# https://github.com/photoprism/photoprism/blob/develop/docker-compose.yml
+# PhotoPrism environment variables (quoted strings; changes require a pod restart).
+# Full list: https://docs.photoprism.app/getting-started/config-options/
+# Keep passwords and client secrets in a Kubernetes Secret, not here.
 config:
-  PHOTOPRISM_DEBUG: true
-  PHOTOPRISM_PUBLIC: false
-  PHOTOPRISM_READONLY: true
+  PHOTOPRISM_LOG_LEVEL: "info"        # trace | debug | info | warning | error
+  PHOTOPRISM_DEBUG: "false"           # enable for troubleshooting only
+  PHOTOPRISM_READONLY: "false"        # disable writes to originals
+  # PHOTOPRISM_AUTH_MODE: "password"    # password | public (no login; never expose publicly)
+  # PHOTOPRISM_ADMIN_USER: "admin"
+  # PHOTOPRISM_DISABLE_TLS: "true"      # TLS terminates at the Ingress
+  # PHOTOPRISM_DEFAULT_TLS: "false"     # use a self-signed certificate
+  # PHOTOPRISM_DEFAULT_LOCALE: "en"     # UI language, e.g. de, zh_CN
+  # PHOTOPRISM_ORIGINALS_LIMIT: "5000"  # max media file size in MB (-1 disables)
 
-# nodeSelector:
-#   kubernetes.io/hostname:
+  # Common optional settings:
+  # PHOTOPRISM_SITE_URL: "http://my.domain.com/"
+  # PHOTOPRISM_OIDC_URI: ""          # enable OpenID Connect login
+  # PHOTOPRISM_DEFAULT_TIMEZONE: "Local"
+  # PHOTOPRISM_HTTP_COMPRESSION: ""  # gzip | zstd | none
+  # PHOTOPRISM_UPLOAD_LIMIT: "5000"  # max total web upload size in MB (-1 disables)
 
-# sidecarContainers:
-#   - name: sidecar
-#     image: alpine
+# nodeSelector: {}
+# sidecarContainers: []
+# securityContext: {}
+# tolerations: []
+# affinity: {}
 
 persistence:
   enabled: true
-  storagePath:   &storagePath    /photoprism/storage
+  storagePath: &storagePath /photoprism/storage
   originalsPath: &originalsPath /photoprism/originals
-
   volumeMounts:
-  - name: originals
-    mountPath: *originalsPath
-    subPath: photos/family
-  - name: storage
-    mountPath: *storagePath
-
+    - name: originals
+      mountPath: *originalsPath
+      subPath: photos/family
+    - name: storage
+      mountPath: *storagePath
   volumes:
-  - name: originals
-    nfs:
-      server: my.nas.hostname
-      path: /media
-  - name: storage
-    nfs:
-      server: my.nas.hostname
-      path: /photoprism
-
+    - name: originals
+      nfs:
+        server: my.nas.hostname
+        path: /media
+    - name: storage
+      nfs:
+        server: my.nas.hostname
+        path: /photoprism
   # volumeClaimTemplates:
-  # - metadata:
-  #     name: photoprism
-  #   spec:
-  #     accessModes: [ "ReadWriteMany" ]
-  #     storageClassName: "my-storage-class"   # You'll probably want to ensure your storage class has `reclaimPolicy: Retain`
-  #     resources:
-  #       requests:
-  #         storage: 100Gi
-
+  #   - metadata:
+  #       name: photoprism
+  #     spec:
+  #       accessModes: [ReadWriteMany]
+  #       storageClassName: "my-storage-class"
+  #       resources:
+  #         requests:
+  #           storage: 100Gi
 
 service:
   type: ClusterIP
@@ -69,62 +73,33 @@ service:
 
 ingress:
   enabled: false
-  annotations:
-    kubernetes.io/ingress.class: nginx
-    kubernetes.io/tls-acme: "true"
-    certmanager.k8s.io/cluster-issuer: letsencrypt-prod
-  className:
+  annotations: {}
+  # className: nginx
   hosts:
-  - host: my.domain.com
-    paths:
-    - /
-  tls:
-  - hosts:
-    - my.domain.com
-    secretName: photoprism-cert
-
-# securityContext:
-#   fsGroup: 100
-#   runAsUser: 1000
-#   runAsGroup: 1000
+    - host: my.domain.com
+      paths:
+        - /
+  tls: []
+  # tls:
+  #   - hosts: [my.domain.com]
+  #     secretName: photoprism-cert
 
 resources:
   requests:
-    memory: 6Gi
+    memory: 512Mi
+    cpu: 100m
   # limits:
-  #   cpu: 100m
-  #   memory: 128Mi
+  #   cpu: 1000m
+  #   memory: 4Gi
 
-
-# tolerations: []
-
-# affinity: {}
-
-
-# To use a remote MySQL instance, set the value for driver to 'mysql'
+# Use driver: mysql for a remote MySQL/MariaDB instance
 database:
   driver: sqlite
-# Set these values only if the mysql driver is used
   # name: photoprism
   # user: photoprism
   # password: photoprism
   # port: 3306
   # host: mariadb.db-mariadb
-# Ignore above settings and use existing secret for database DSN. Key 'PHOTOPRISM_DATABASE_DSN'
-  # existingSecret:
+  # existingSecret: ""  # key: PHOTOPRISM_DATABASE_DSN
 
-# -- Extra K8s manifests to deploy
 extraObjects: []
-#  - apiVersion: v1
-#    kind: PersistentVolume
-#    metadata:
-#      name: aws-efs
-#    data:
-#      key: "value"
-#  - apiVersion: scheduling.k8s.io/v1
-#    kind: PriorityClass
-#    metadata:
-#      name: high-priority
-#    value: 1000000
-#    globalDefault: false
-#    description: "This priority class should be used for XYZ service pods only."

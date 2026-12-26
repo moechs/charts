@@ -44,26 +44,23 @@ app.kubernetes.io/version: {{ .Chart.AppVersion | quote }}
 app.kubernetes.io/managed-by: {{ .Release.Service }}
 {{- end -}}
 
-{{/**************************************************************************/}}
-{{/* Return an appropriate DSN depending on the database type */}}
+{{/*
+Return an appropriate DSN depending on the database type.
+*/}}
 {{- define "photoprism.databaseDSN" -}}
-
   {{- if eq .Values.database.driver "sqlite" -}}
-
     {{- if and .Values.persistence.enabled .Values.persistence.storagePath -}}
-      {{- printf "%s/photoprism.sqlite" .Values.persistence.storagePath }}
+      {{- printf "%s/photoprism.sqlite" .Values.persistence.storagePath -}}
     {{- else -}}
-      'photoprism.sqlite'
+      photoprism.sqlite
     {{- end -}}
-
-  {{- else -}}  {{/* mysql driver */}}
-
+  {{- else if eq .Values.database.driver "mysql" -}}
     {{- with .Values.database }}
-      {{- printf "%s:%s@tcp(%s:%d)/%s?parseTime=true" .user .password .host ( .port | default 3306 | int) .name -}}
+      {{- printf "%s:%s@tcp(%s:%d)/%s?parseTime=true" .user .password .host (.port | default 3306 | int) .name -}}
     {{- end -}}
     {{/* cast port, an int, to int, because of this bug: https://github.com/helm/helm/issues/1707 */}}
-
+  {{- else -}}
+    {{- fail (printf "Unsupported database.driver %q (supported: sqlite, mysql)" .Values.database.driver) -}}
   {{- end -}}
-
 {{- end -}}
 

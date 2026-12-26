@@ -63,7 +63,7 @@ spec:
             path: /
             port: http
         resources:
-          {{- toYaml .Values.resources | nindent 12 }}
+          {{- toYaml .Values.resources | nindent 10 }}
         ports:
         - containerPort: 2342
           name: http
@@ -75,22 +75,22 @@ spec:
     {{- if and .Values.persistence.enabled .Values.persistence.volumes }}
       volumes:
       {{- toYaml .Values.persistence.volumes | nindent 6 }}
-    {{ else if eq .Values.persistence.enabled false }}
+    {{- else if eq .Values.persistence.enabled false }}
       volumes:
-      - name: storage
-        emptyDir: {}
-      - name: originals
-        emptyDir: {}
+        - name: storage
+          emptyDir: {}
+        - name: originals
+          emptyDir: {}
     {{- end }}
 {{- if and .Values.persistence.enabled .Values.persistence.volumeClaimTemplates }}
   volumeClaimTemplates:
     {{- toYaml .Values.persistence.volumeClaimTemplates | nindent 2 }}
 {{- end }}
-{{- with .Values.affinity }}
+      {{- with .Values.affinity }}
       affinity:
-{{ toYaml . | indent 8 }}
-    {{- end }}
-    {{- with .Values.tolerations }}
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
       tolerations:
-{{ toYaml . | indent 8 }}
-    {{- end }}
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
