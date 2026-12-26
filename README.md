@@ -19,7 +19,7 @@
 | forgejo | 17.3.5 | Forgejo Helm chart for Kubernetes |
 | gitea | 12.7.0 | Gitea Helm chart for Kubernetes |
 | gitlab | 10.7.0 | GitLab is the most comprehensive AI-powered DevSecOps Platform. |
-| grafana | 15.6.0 | The leading tool for querying and visualizing time series and metrics. |
+| grafana | 15.7.0 | The leading tool for querying and visualizing time series and metrics. |
 | haproxy-ingress | 0.16.4 | Ingress controller for HAProxy loadbalancer |
 | harbor | 1.20.0 | An open source trusted cloud native registry that stores, signs, and |
 | headlamp | 0.47.0 | Headlamp is an easy-to-use and extensible Kubernetes web UI. |
@@ -30,7 +30,7 @@
 | jira | 2.0.22 | A chart for installing Jira Data Center on Kubernetes |
 | jumpserver | v5.4.0 | A Helm chart for Deploying Jumpserver on Kubernetes |
 | kafka | 32.5.0 | Apache Kafka is a distributed streaming platform designed to build real-time |
-| kube-prometheus-stack | 96.10.0 | kube-prometheus-stack collects Kubernetes manifests, Grafana dashboards, |
+| kube-prometheus-stack | 96.11.0 | kube-prometheus-stack collects Kubernetes manifests, Grafana dashboards, |
 | kube-starrocks | 1.11.8 | kube-starrocks includes two subcharts, operator and starrocks |
 | kubetail | 0.26.0 | General-purpose logging dashboard for Kubernetes |
 | lobe-chat | 1.143.3 | A Helm chart for deploying lobe-chat on Kubernetes |
@@ -52,14 +52,14 @@
 | openldap-stack-ha | 4.3.3 | Community developed LDAP software |
 | openldap | 2.0.4 | Community developed LDAP software |
 | openobserve-collector | 0.12.1 | An opinionated installation of OTEL Collector for OpenObserve |
-| openobserve-standalone | 1.1.17 | Logs, Metrics and Traces, Dashboards, RUM, Error tracking, Session replay |
-| openobserve | 1.1.27 | Logs, Metrics and Traces, Dashboards, RUM, Error tracking, Session replay |
+| openobserve-standalone | 1.3.0 | Logs, Metrics and Traces, Dashboards, RUM, Error tracking, Session replay |
+| openobserve | 1.3.0 | Logs, Metrics and Traces, Dashboards, RUM, Error tracking, Session replay |
 | openspeedtest | 2.0.6 | SpeedTest by OpenSpeedTest |
 | pgadmin4 | 1.62.0 | pgAdmin4 is a web based administration tool for PostgreSQL database |
-| photoprism | 1.4.8 | A Photoprism Helm chart for Kubernetes |
+| photoprism | 1.4.9 | A Photoprism Helm chart for Kubernetes |
 | phpmyadmin | 20.0.1 | phpMyAdmin is a free software tool written in PHP, intended to handle |
 | postgresql | 18.2.0 | PostgreSQL (Postgres) is an open source object-relational database known |
-| prometheus-blackbox-exporter | 12.1.1 | Prometheus Blackbox Exporter |
+| prometheus-blackbox-exporter | 13.0.0 | Prometheus Blackbox Exporter |
 | prometheus-pushgateway | 3.11.2 | A Helm chart for prometheus pushgateway |
 | prometheus-smartctl-exporter | 0.20.1 | A Helm chart for Kubernetes |
 | rancher | 2.16.0 | Install Rancher Server to manage Kubernetes clusters across providers. |
@@ -75,9 +75,9 @@
 | valkey | 1.1.1 | Valkey, an open source, high-performance in-memory datastore |
 | vault | 0.35.0 | Official HashiCorp Vault Chart |
 | vector | 0.64.0 | Helm chart for Vector, a lightweight, ultra-fast tool for building observability |
-| victoria-logs-agent | 0.2.13 | VictoriaLogs Agent - accepts logs from various protocols and replicates |
-| victoria-logs-cluster | 0.2.14 | The VictoriaLogs cluster Helm chart deploys VictoriaLogs cluster database |
-| victoria-logs-collector | 0.3.11 | VictoriaLogs Collector - collects logs from Kubernetes containers and |
-| victoria-logs-single | 0.13.15 | The VictoriaLogs single Helm chart deploys VictoriaLogs database in Kubernetes. |
+| victoria-logs-agent | 0.2.14 | VictoriaLogs Agent - accepts logs from various protocols and replicates |
+| victoria-logs-cluster | 0.2.15 | The VictoriaLogs cluster Helm chart deploys VictoriaLogs cluster database |
+| victoria-logs-collector | 0.3.12 | VictoriaLogs Collector - collects logs from Kubernetes containers and |
+| victoria-logs-single | 0.13.16 | The VictoriaLogs single Helm chart deploys VictoriaLogs database in Kubernetes. |
 | zentao | 2026.7.0901 | 禅道 项目管理软件 是国产的开源项目管理软件，专注研发项目管理，内置需求管理、任务管理、bug管理、缺陷管理、用例管理、计划发布等功能，实现了软件的完整生命周期管理。 |
 | zookeeper | 13.8.8 | Apache ZooKeeper provides a reliable, centralized register of configuration |
