@@ -13,6 +13,8 @@ dellhw_exporter|https://galexrt.github.io/dellhw_exporter
 external-dns|https://kubernetes-sigs.github.io/external-dns
 external-secrets|https://charts.external-secrets.io
 forgejo|oci://code.forgejo.org/forgejo-helm/forgejo
+gateway-crds-helm|oci://docker.io/envoyproxy/gateway-crds-helm
+gateway-helm|oci://docker.io/envoyproxy/gateway-helm
 gitea|https://dl.gitea.com/charts
 gitlab|https://charts.gitlab.io
 grafana|https://grafana-community.github.io/helm-charts
@@ -37,13 +39,13 @@ node-feature-discovery|https://kubernetes-sigs.github.io/node-feature-discovery/
 nui|https://nats-nui.github.io/k8s/helm/charts
 ollama|https://otwld.github.io/ollama-helm
 onedev|https://dl.cloudsmith.io/public/onedev/onedev/helm/charts
-opencost|https://opencost.github.io/opencost-helm-chart
 open-webui|https://open-webui.github.io/helm-charts
+opencost|https://opencost.github.io/opencost-helm-chart
 openebs|https://openebs.github.io/openebs
 openldap|https://jp-gouin.github.io/helm-openldap
 openobserve-collector|https://charts.openobserve.ai
-openobserve|https://charts.openobserve.ai
 openobserve-standalone|https://charts.openobserve.ai
+openobserve|https://charts.openobserve.ai
 pgadmin4|https://moechs.github.io/pgadmin4-helm-charts
 photoprism|https://moechs.github.io/photoprism-helm
 prometheus-blackbox-exporter|https://prometheus-community.github.io/helm-charts
