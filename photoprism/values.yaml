@@ -1,105 +1,253 @@
-# Default values for PhotoPrism Helm chart
-
-image:
-  repository: photoprism/photoprism
-  tag: ""
-  pullPolicy: IfNotPresent
+# Default values for the PhotoPrism chart (2.x).
+# Upgrading from 1.x? Read UPGRADING.md first.
 
 nameOverride: ""
 fullnameOverride: ""
 
-#adminPassword: ""   # defaults to 'photoprism'
-#existingSecret: ""  # key: PHOTOPRISM_ADMIN_PASSWORD
+# PhotoPrism does not support horizontal scaling with SQLite.
+# Use 0 to stop the application (e.g. for backups), 1 to run it.
+replicaCount: 1
 
-# PhotoPrism environment variables (quoted strings; changes require a pod restart).
+image:
+  repository: photoprism/photoprism
+  # Defaults to .Chart.AppVersion
+  tag: ""
+  # Optional immutable digest, e.g. "sha256:..."
+  digest: ""
+  pullPolicy: IfNotPresent
+imagePullSecrets: []
+
+# -----------------------------------------------------------------------------
+# Application
+# -----------------------------------------------------------------------------
+
+# Initial admin password (8-72 characters). Empty means "photoprism".
+# Change it before exposing PhotoPrism outside the cluster.
+adminPassword: ""
+# Existing Secret with key PHOTOPRISM_ADMIN_PASSWORD (takes precedence).
+existingSecret: ""
+
+# PhotoPrism environment variables.
 # Full list: https://docs.photoprism.app/getting-started/config-options/
-# Keep passwords and client secrets in a Kubernetes Secret, not here.
+# Keep passwords and client secrets in a Secret (see extraEnvFrom), not here.
 config:
-  PHOTOPRISM_LOG_LEVEL: "info"        # trace | debug | info | warning | error
-  PHOTOPRISM_DEBUG: "false"           # enable for troubleshooting only
-  PHOTOPRISM_READONLY: "false"        # disable writes to originals
-  # PHOTOPRISM_AUTH_MODE: "password"    # password | public (no login; never expose publicly)
+  PHOTOPRISM_LOG_LEVEL: "info"      # trace | debug | info | warning | error
+  PHOTOPRISM_DEBUG: "false"
+  PHOTOPRISM_READONLY: "false"
+  # PHOTOPRISM_SITE_URL: "https://photos.example.com/"  # set this when exposing PhotoPrism
+  # PHOTOPRISM_DISABLE_TLS: "true"  # recommended behind Ingress / Gateway
+  # PHOTOPRISM_AUTH_MODE: "password"  # password | public (no login!)
   # PHOTOPRISM_ADMIN_USER: "admin"
-  # PHOTOPRISM_DISABLE_TLS: "true"      # TLS terminates at the Ingress
-  # PHOTOPRISM_DEFAULT_TLS: "false"     # use a self-signed certificate
-  # PHOTOPRISM_DEFAULT_LOCALE: "en"     # UI language, e.g. de, zh_CN
-  # PHOTOPRISM_ORIGINALS_LIMIT: "5000"  # max media file size in MB (-1 disables)
-
-  # Common optional settings:
-  # PHOTOPRISM_SITE_URL: "http://my.domain.com/"
-  # PHOTOPRISM_OIDC_URI: ""          # enable OpenID Connect login
+  # PHOTOPRISM_DEFAULT_LOCALE: "en"
   # PHOTOPRISM_DEFAULT_TIMEZONE: "Local"
-  # PHOTOPRISM_HTTP_COMPRESSION: ""  # gzip | zstd | none
-  # PHOTOPRISM_UPLOAD_LIMIT: "5000"  # max total web upload size in MB (-1 disables)
+  # PHOTOPRISM_ORIGINALS_LIMIT: "5000"
+  # PHOTOPRISM_UPLOAD_LIMIT: "5000"
 
-# nodeSelector: {}
-# sidecarContainers: []
-# securityContext: {}
-# tolerations: []
-# affinity: {}
+database:
+  # sqlite | mysql (MySQL / MariaDB)
+  driver: sqlite
+  host: ""
+  port: 3306
+  name: ""
+  user: ""
+  password: ""
+  # DSN query string (mysql only)
+  params: "parseTime=true"
+  # Existing Secret with key PHOTOPRISM_DATABASE_DSN (takes precedence).
+  existingSecret: ""
 
+# Extra env entries (EnvVar list) and sources (EnvFromSource list).
+extraEnv: []
+extraEnvFrom: []
+
+# -----------------------------------------------------------------------------
+# Persistence
+# -----------------------------------------------------------------------------
 persistence:
+  # false = emptyDir everywhere. All data is lost when the pod is deleted.
   enabled: true
-  storagePath: &storagePath /photoprism/storage
-  originalsPath: &originalsPath /photoprism/originals
-  volumeMounts:
-    - name: originals
-      mountPath: *originalsPath
-      subPath: photos/family
-    - name: storage
-      mountPath: *storagePath
-  volumes:
-    - name: originals
-      nfs:
-        server: my.nas.hostname
-        path: /media
-    - name: storage
-      nfs:
-        server: my.nas.hostname
-        path: /photoprism
-  # volumeClaimTemplates:
-  #   - metadata:
-  #       name: photoprism
-  #     spec:
-  #       accessModes: [ReadWriteMany]
-  #       storageClassName: "my-storage-class"
-  #       resources:
-  #         requests:
-  #           storage: 100Gi
 
+  storagePath: /photoprism/storage
+  originalsPath: /photoprism/originals
+  importPath: ""
+
+  # For each volume the source is chosen in this order:
+  #   1. existingClaim  - use a PVC you manage
+  #   2. volume         - any raw volume source (nfs, hostPath, csi, ...)
+  #   3. otherwise the chart creates a PVC from size/storageClass/accessModes
+  storage:        # database (SQLite), cache, thumbnails, sidecar files
+    existingClaim: ""
+    volume: {}
+    size: 20Gi
+    storageClass: ""    # "" = cluster default
+    accessModes: [ReadWriteOnce]
+    annotations: {}
+    retain: true        # keep the chart-created PVC on `helm uninstall`
+    subPath: ""
+
+  originals:      # your photos and videos
+    existingClaim: ""
+    volume: {}
+    # volume:
+    #   nfs:
+    #     server: nas.example.com
+    #     path: /media
+    size: 100Gi
+    storageClass: ""
+    accessModes: [ReadWriteOnce]
+    annotations: {}
+    retain: true
+    subPath: ""
+    readOnly: false
+
+  import:         # optional inbox for the import feature
+    enabled: false      # mounts at importPath (default /photoprism/import)
+    existingClaim: ""
+    volume: {}
+    size: 20Gi
+    storageClass: ""
+    accessModes: [ReadWriteOnce]
+    annotations: {}
+    retain: true
+    subPath: ""
+
+  # Raw mode (1.x compatible). If any of the three lists below is non-empty,
+  # they are used verbatim and the structured settings above create nothing.
+  volumes: []
+  volumeMounts: []
+  volumeClaimTemplates: []
+
+# Additional volumes/mounts, usable in both modes.
+extraVolumes: []
+extraVolumeMounts: []
+
+# -----------------------------------------------------------------------------
+# Networking
+# -----------------------------------------------------------------------------
 service:
   type: ClusterIP
   port: 80
+  nodePort: null
+  annotations: {}
+  labels: {}
+  appProtocol: ""
+  loadBalancerClass: ""
+  loadBalancerSourceRanges: []
+  externalTrafficPolicy: ""
+  ipFamilyPolicy: ""
 
 ingress:
   enabled: false
+  className: ""
   annotations: {}
-  # className: nginx
   hosts:
-    - host: my.domain.com
+    - host: photos.example.com
       paths:
-        - /
+        - /              # or: {path: /, pathType: Prefix}
   tls: []
-  # tls:
-  #   - hosts: [my.domain.com]
-  #     secretName: photoprism-cert
+  # - hosts: [photos.example.com]
+  #   secretName: photoprism-tls
 
+# Gateway API (requires the CRDs and a controller, gateway.networking.k8s.io/v1).
+httpRoute:
+  enabled: false
+  annotations: {}
+  labels: {}
+  # Gateways to attach to. May be left empty when gateway.create=true.
+  parentRefs: []
+  # - name: shared-gateway
+  #   namespace: gateway-system
+  #   sectionName: https
+  hostnames: []
+  # - photos.example.com
+  matches:
+    - path:
+        type: PathPrefix
+        value: /
+  filters: []
+  # e.g. {request: "0s"} to disable the request timeout for large uploads.
+  timeouts: {}
+  # Full override of spec.rules. Rules without backendRefs (and without a
+  # RequestRedirect filter) get the PhotoPrism Service added automatically.
+  rules: []
+  # Second HTTPRoute that 301-redirects HTTP to HTTPS.
+  httpsRedirect:
+    enabled: false
+    # HTTP listener(s) to attach to. Automatic when gateway.create=true.
+    parentRefs: []
+
+# Most clusters share a Gateway owned by the platform team; only create one
+# if this release should own its own entry point.
+gateway:
+  create: false
+  name: ""               # defaults to the release fullname
+  className: ""          # required when create=true
+  annotations: {}        # e.g. cert-manager.io/cluster-issuer: letsencrypt
+  labels: {}
+  hostname: ""
+  tls:
+    certificateRefs: []  # adds an HTTPS:443 listener
+    # - name: photoprism-tls
+  listeners: []          # full override of the generated listeners
+  infrastructure: {}
+
+# -----------------------------------------------------------------------------
+# Pod
+# -----------------------------------------------------------------------------
 resources:
   requests:
-    memory: 512Mi
     cpu: 100m
+    memory: 512Mi
   # limits:
-  #   cpu: 1000m
   #   memory: 4Gi
 
-# Use driver: mysql for a remote MySQL/MariaDB instance
-database:
-  driver: sqlite
-  # name: photoprism
-  # user: photoprism
-  # password: photoprism
-  # port: 3306
-  # host: mariadb.db-mariadb
-  # existingSecret: ""  # key: PHOTOPRISM_DATABASE_DSN
+probes:
+  # Relative to the path of PHOTOPRISM_SITE_URL, if it has one.
+  path: /api/v1/status
+  scheme: HTTP            # HTTPS if PhotoPrism terminates TLS itself
+  startup:                # allows 10 minutes for first start / migrations
+    enabled: true
+    periodSeconds: 10
+    timeoutSeconds: 5
+    failureThreshold: 60
+  liveness:
+    enabled: true
+    periodSeconds: 20
+    timeoutSeconds: 5
+    failureThreshold: 6
+  readiness:
+    enabled: true
+    periodSeconds: 10
+    timeoutSeconds: 5
+    failureThreshold: 3
 
+serviceAccount:
+  create: true
+  name: ""
+  annotations: {}
+  automount: false
+
+# Pod-level securityContext. The official image starts as root; see README
+# before forcing runAsNonRoot.
+securityContext: {}
+containerSecurityContext: {}
+
+terminationGracePeriodSeconds: 30
+# Service links would inject PHOTOPRISM_* variables that collide with app config.
+enableServiceLinks: false
+priorityClassName: ""
+runtimeClassName: ""      # e.g. nvidia, for GPU transcoding
+podAnnotations: {}
+podLabels: {}
+nodeSelector: {}
+tolerations: []
+affinity: {}
+topologySpreadConstraints: []
+initContainers: []
+sidecarContainers: []
+
+# Extra manifests rendered with the release (maps or template strings).
 extraObjects: []
+
+tests:
+  image: busybox:1.37.0

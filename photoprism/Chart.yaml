@@ -1,8 +1,30 @@
+annotations:
+  artifacthub.io/changes: |
+    - kind: added
+      description: Gateway API support (HTTPRoute, optional Gateway, HTTPS redirect)
+    - kind: added
+      description: Structured persistence with PVCs, values schema, probes, security options, tests
+    - kind: changed
+      description: Default persistence uses PVCs instead of a placeholder NFS server
+    - kind: fixed
+      description: affinity/tolerations rendered inside volumeClaimTemplates
+    - kind: removed
+      description: Support for Kubernetes < 1.25 and legacy Ingress API versions
 apiVersion: v2
 appVersion: "261029"
-description: A Photoprism Helm chart for Kubernetes
+description: AI-powered, self-hosted photo management (PhotoPrism) with Ingress and
+  Gateway API support
 home: https://photoprism.org/
+keywords:
+- photoprism
+- photos
+- gallery
+- self-hosted
+- gateway-api
+kubeVersion: '>=1.25.0-0'
 name: photoprism
 sources:
 - https://github.com/photoprism/photoprism
-version: 1.4.9
+- https://github.com/moechs/photoprism-helm
+type: application
+version: 2.0.0

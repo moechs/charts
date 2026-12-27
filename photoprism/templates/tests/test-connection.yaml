@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: {{ include "photoprism.fullname" . | trunc 47 | trimSuffix "-" }}-test-connection
+  labels:
+    {{- include "photoprism.labels" . | nindent 4 }}
+  annotations:
+    helm.sh/hook: test
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+spec:
+  restartPolicy: Never
+  automountServiceAccountToken: false
+  containers:
+    - name: wget
+      image: {{ .Values.tests.image | quote }}
+      command: ["wget", "-q", "-O", "-", "-T", "10"{{ if eq .Values.probes.scheme "HTTPS" }}, "--no-check-certificate"{{ end }}]
+      args:
+        - "{{ lower .Values.probes.scheme }}://{{ include "photoprism.fullname" . }}:{{ .Values.service.port }}{{ include "photoprism.basePath" . }}{{ .Values.probes.path }}"

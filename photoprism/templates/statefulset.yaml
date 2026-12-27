@@ -1,91 +1,122 @@
+{{- include "photoprism.validate" . }}
+{{- $secretName := printf "%s-credentials" (include "photoprism.fullname" .) }}
+{{- $secret := include (print $.Template.BasePath "/secret.yaml") . }}
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
   name: {{ include "photoprism.fullname" . }}
   labels:
-{{ include "photoprism.labels" . | indent 4 }}
+    {{- include "photoprism.labels" . | nindent 4 }}
 spec:
+  replicas: {{ .Values.replicaCount }}
+  serviceName: {{ include "photoprism.fullname" . }}
   selector:
     matchLabels:
-      app.kubernetes.io/name: {{ include "photoprism.name" . }}
-      app.kubernetes.io/instance: {{ .Release.Name }}
-  serviceName: {{ include "photoprism.fullname" . }}
-  replicas: {{ .Values.replicaCount | default 1 }}
+      {{- include "photoprism.selectorLabels" . | nindent 6 }}
   template:
     metadata:
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+        checksum/secret: {{ $secret | sha256sum }}
+        {{- with .Values.podAnnotations }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
       labels:
-        app.kubernetes.io/name: {{ include "photoprism.name" . }}
-        app.kubernetes.io/instance: {{ .Release.Name }}
+        {{- include "photoprism.selectorLabels" . | nindent 8 }}
+        {{- with .Values.podLabels }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
     spec:
+      serviceAccountName: {{ include "photoprism.serviceAccountName" . }}
+      automountServiceAccountToken: {{ .Values.serviceAccount.automount }}
+      enableServiceLinks: {{ .Values.enableServiceLinks }}
+      terminationGracePeriodSeconds: {{ .Values.terminationGracePeriodSeconds }}
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
       {{- with .Values.securityContext }}
       securityContext:
         {{- toYaml . | nindent 8 }}
       {{- end }}
-      terminationGracePeriodSeconds: 5
+      {{- with .Values.priorityClassName }}
+      priorityClassName: {{ . }}
+      {{- end }}
+      {{- with .Values.runtimeClassName }}
+      runtimeClassName: {{ . }}
+      {{- end }}
+      {{- with .Values.initContainers }}
+      initContainers:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: photoprism
+          image: {{ include "photoprism.image" . | quote }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          {{- with .Values.containerSecurityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          ports:
+            - name: http
+              containerPort: 2342
+              protocol: TCP
+          env:
+            - name: PHOTOPRISM_HTTP_HOST
+              value: "0.0.0.0"
+            - name: PHOTOPRISM_HTTP_PORT
+              value: "2342"
+            {{- with .Values.extraEnv }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+          envFrom:
+            - configMapRef:
+                name: {{ include "photoprism.fullname" . }}-environment
+            - configMapRef:
+                name: {{ include "photoprism.fullname" . }}-storage
+            {{- if trim $secret }}
+            - secretRef:
+                name: {{ $secretName }}
+            {{- end }}
+            {{- with .Values.existingSecret }}
+            - secretRef:
+                name: {{ . }}
+            {{- end }}
+            {{- if and .Values.database.existingSecret (ne .Values.database.existingSecret (.Values.existingSecret | default "")) }}
+            - secretRef:
+                name: {{ .Values.database.existingSecret }}
+            {{- end }}
+            {{- with .Values.extraEnvFrom }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+          {{- range $kind := list "startup" "liveness" "readiness" }}
+          {{- $probe := index $.Values.probes $kind }}
+          {{- if $probe.enabled }}
+          {{ $kind }}Probe:
+            httpGet:
+              path: {{ include "photoprism.basePath" $ }}{{ $.Values.probes.path }}
+              port: http
+              scheme: {{ $.Values.probes.scheme }}
+            {{- toYaml (omit $probe "enabled") | nindent 12 }}
+          {{- end }}
+          {{- end }}
+          {{- with .Values.resources }}
+          resources:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          volumeMounts:
+            {{- include "photoprism.volumeMounts" . | nindent 12 }}
+        {{- with .Values.sidecarContainers }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+      {{- with include "photoprism.volumes" . }}
+      volumes:
+        {{- . | nindent 8 }}
+      {{- end }}
       {{- with .Values.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}
       {{- end }}
-
-      containers:
-      - name: photoprism
-        image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
-        imagePullPolicy: {{ .Values.image.pullPolicy }}
-
-        env:
-        - name: PHOTOPRISM_HTTP_HOST
-          value: 0.0.0.0
-        - name: PHOTOPRISM_HTTP_PORT
-          value: "2342"
-        envFrom:
-        - configMapRef:
-            name: {{ .Release.Name }}-environment
-        - configMapRef:
-            name: {{ .Release.Name }}-storage
-        {{- if or (not .Values.existingSecret) (not .Values.database.existingSecret) }}
-        - secretRef:
-            name: {{ .Release.Name }}-credentials
-        {{- end }}
-        {{- if .Values.existingSecret }}
-        - secretRef:
-            name: {{ .Values.existingSecret }}
-        {{- end }}
-        {{- if and .Values.database.existingSecret (ne (default "" .Values.existingSecret) (default "" .Values.database.existingSecret)) }}
-        - secretRef:
-            name: {{ .Values.database.existingSecret }}
-        {{- end }}
-        livenessProbe:
-          httpGet:
-            path: /
-            port: http
-        readinessProbe:
-          httpGet:
-            path: /
-            port: http
-        resources:
-          {{- toYaml .Values.resources | nindent 10 }}
-        ports:
-        - containerPort: 2342
-          name: http
-        volumeMounts:
-          {{- toYaml .Values.persistence.volumeMounts | nindent 8 }}
-    {{- if .Values.sidecarContainers }}
-    {{- toYaml .Values.sidecarContainers | nindent 6 }}
-    {{- end }}
-    {{- if and .Values.persistence.enabled .Values.persistence.volumes }}
-      volumes:
-      {{- toYaml .Values.persistence.volumes | nindent 6 }}
-    {{- else if eq .Values.persistence.enabled false }}
-      volumes:
-        - name: storage
-          emptyDir: {}
-        - name: originals
-          emptyDir: {}
-    {{- end }}
-{{- if and .Values.persistence.enabled .Values.persistence.volumeClaimTemplates }}
-  volumeClaimTemplates:
-    {{- toYaml .Values.persistence.volumeClaimTemplates | nindent 2 }}
-{{- end }}
       {{- with .Values.affinity }}
       affinity:
         {{- toYaml . | nindent 8 }}
@@ -94,3 +125,11 @@ spec:
       tolerations:
         {{- toYaml . | nindent 8 }}
       {{- end }}
+      {{- with .Values.topologySpreadConstraints }}
+      topologySpreadConstraints:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+  {{- if and .Values.persistence.enabled .Values.persistence.volumeClaimTemplates }}
+  volumeClaimTemplates:
+    {{- toYaml .Values.persistence.volumeClaimTemplates | nindent 4 }}
+  {{- end }}

@@ -1,0 +1,37 @@
+PhotoPrism {{ .Chart.AppVersion }} has been deployed as release "{{ .Release.Name }}".
+
+Access:
+{{- if .Values.httpRoute.enabled }}
+{{- $https := or .Values.httpRoute.httpsRedirect.enabled (and .Values.gateway.create .Values.gateway.tls.certificateRefs) }}
+{{- range .Values.httpRoute.hostnames }}
+  {{ ternary "https" "http(s)" (not (empty $https)) }}://{{ . }}{{ include "photoprism.basePath" $ }}/   (HTTPRoute)
+{{- end }}
+  kubectl -n {{ .Release.Namespace }} get httproute {{ include "photoprism.fullname" . }} -o yaml   # check Accepted / ResolvedRefs
+{{- else if .Values.ingress.enabled }}
+{{- range .Values.ingress.hosts }}
+  http{{ if $.Values.ingress.tls }}s{{ end }}://{{ .host }}/
+{{- end }}
+{{- else }}
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "photoprism.fullname" . }} 2342:{{ .Values.service.port }}
+  then open http://localhost:2342{{ include "photoprism.basePath" . }}/
+{{- end }}
+{{- if eq (toString .Values.config.PHOTOPRISM_AUTH_MODE) "public" }}
+
+WARNING: PHOTOPRISM_AUTH_MODE=public disables login. Anyone who can reach PhotoPrism has full access.
+{{- else if and (not .Values.existingSecret) (not .Values.adminPassword) }}
+
+WARNING: the initial admin password is the well-known default "photoprism".
+Set adminPassword or existingSecret, or change it after the first login.
+{{- end }}
+{{- if not .Values.persistence.enabled }}
+
+WARNING: persistence is disabled. All data is lost when the pod is deleted.
+{{- end }}
+{{- if include "photoprism.rawPersistence" . }}
+
+NOTE: raw (1.x compatible) persistence mode is active; no PVCs are created by the structured settings.
+{{- end }}
+{{- if and (or .Values.ingress.enabled .Values.httpRoute.enabled) (not .Values.config.PHOTOPRISM_SITE_URL) }}
+
+HINT: set config.PHOTOPRISM_SITE_URL to the public URL so share links are correct.
+{{- end }}

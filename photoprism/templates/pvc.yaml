@@ -1,0 +1,32 @@
+{{- if and .Values.persistence.enabled (not (include "photoprism.rawPersistence" .)) }}
+{{- range $name := splitList " " (include "photoprism.volumeNames" .) }}
+{{- $vol := index $.Values.persistence $name }}
+{{- if not (or $vol.existingClaim $vol.volume) }}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ include "photoprism.fullname" $ }}-{{ $name }}
+  labels:
+    {{- include "photoprism.labels" $ | nindent 4 }}
+  {{- if or $vol.retain $vol.annotations }}
+  annotations:
+    {{- if $vol.retain }}
+    helm.sh/resource-policy: keep
+    {{- end }}
+    {{- with $vol.annotations }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+  {{- end }}
+spec:
+  accessModes:
+    {{- toYaml $vol.accessModes | nindent 4 }}
+  {{- with $vol.storageClass }}
+  storageClassName: {{ . | quote }}
+  {{- end }}
+  resources:
+    requests:
+      storage: {{ $vol.size | quote }}
+{{- end }}
+{{- end }}
+{{- end }}

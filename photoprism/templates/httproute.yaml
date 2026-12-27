@@ -1,0 +1,78 @@
+{{- if .Values.httpRoute.enabled }}
+{{- $route := .Values.httpRoute }}
+{{- $fullName := include "photoprism.fullname" . }}
+{{- $gwName := .Values.gateway.name | default $fullName }}
+{{- $redirect := $route.httpsRedirect.enabled }}
+{{- $parents := $route.parentRefs }}
+{{- if not $parents }}
+  {{- $ref := dict "name" $gwName }}
+  {{- if $redirect }}{{ $_ := set $ref "sectionName" "https" }}{{ end }}
+  {{- $parents = list $ref }}
+{{- end }}
+{{- $backend := list (dict "name" $fullName "port" (int .Values.service.port)) }}
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: {{ $fullName }}
+  labels:
+    {{- include "photoprism.labels" . | nindent 4 }}
+    {{- with $route.labels }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+  {{- with $route.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  parentRefs:
+    {{- toYaml $parents | nindent 4 }}
+  {{- with $route.hostnames }}
+  hostnames:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  rules:
+    {{- if $route.rules }}
+    {{- range $route.rules }}
+    {{- $rule := deepCopy . }}
+    {{- $isRedirect := false }}
+    {{- range $rule.filters }}{{ if eq .type "RequestRedirect" }}{{ $isRedirect = true }}{{ end }}{{ end }}
+    {{- if not (or $rule.backendRefs $isRedirect) }}{{ $_ := set $rule "backendRefs" $backend }}{{ end }}
+    - {{- toYaml $rule | nindent 6 }}
+    {{- end }}
+    {{- else }}
+    - matches:
+        {{- toYaml $route.matches | nindent 8 }}
+      {{- with $route.filters }}
+      filters:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with $route.timeouts }}
+      timeouts:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      backendRefs:
+        {{- toYaml $backend | nindent 8 }}
+    {{- end }}
+{{- if $redirect }}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: {{ $fullName | trunc 48 | trimSuffix "-" }}-https-redirect
+  labels:
+    {{- include "photoprism.labels" . | nindent 4 }}
+spec:
+  parentRefs:
+    {{- toYaml ($route.httpsRedirect.parentRefs | default (list (dict "name" $gwName "sectionName" "http"))) | nindent 4 }}
+  {{- with $route.hostnames }}
+  hostnames:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  rules:
+    - filters:
+        - type: RequestRedirect
+          requestRedirect:
+            scheme: https
+            statusCode: 301
+{{- end }}
+{{- end }}
