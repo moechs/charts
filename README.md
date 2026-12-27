@@ -17,10 +17,12 @@
 | external-dns | 1.24.0 | ExternalDNS synchronizes exposed Kubernetes Services and Ingresses with |
 | external-secrets | 3.0.0 | External secrets management for Kubernetes |
 | forgejo | 17.3.5 | Forgejo Helm chart for Kubernetes |
+| gateway-crds-helm | 1.10.1 | A Helm chart for Envoy Gateway CRDs |
+| gateway-helm | 1.10.1 | The Helm chart for Envoy Gateway |
 | gitea | 12.7.0 | Gitea Helm chart for Kubernetes |
 | gitlab | 10.7.0 | GitLab is the most comprehensive AI-powered DevSecOps Platform. |
 | grafana | 15.7.0 | The leading tool for querying and visualizing time series and metrics. |
-| haproxy-ingress | 0.16.4 | Ingress controller for HAProxy loadbalancer |
+| haproxy-ingress | 0.16.5 | Ingress controller for HAProxy loadbalancer |
 | harbor | 1.20.0 | An open source trusted cloud native registry that stores, signs, and |
 | headlamp | 0.47.0 | Headlamp is an easy-to-use and extensible Kubernetes web UI. |
 | higress | 2.2.8 | Helm chart for deploying Higress gateways |
@@ -64,8 +66,8 @@
 | prometheus-smartctl-exporter | 0.20.1 | A Helm chart for Kubernetes |
 | rancher | 2.16.0 | Install Rancher Server to manage Kubernetes clusters across providers. |
 | redis | 24.2.0 | Redis(R) is an open source, advanced key-value store. It is often referred |
-| rook-ceph-cluster | v1.21.5 | Manages a single Ceph cluster namespace for Rook |
-| rook-ceph | v1.21.5 | File, Block, and Object Storage Services for your Cloud-Native Environment |
+| rook-ceph-cluster | 1.21.5 | Manages a single Ceph cluster namespace for Rook |
+| rook-ceph | 1.21.5 | File, Block, and Object Storage Services for your Cloud-Native Environment |
 | rustfs | 1.1.0 | RustFS helm chart to deploy RustFS on kubernetes cluster. |
 | step-certificates | 1.31.0 | An online certificate authority and related tools for secure automated |
 | system-upgrade-controller | 0.7.0 | Kubernetes-native upgrade controller (for nodes) |
