@@ -21,18 +21,18 @@
 | gateway-helm | 1.10.1 | The Helm chart for Envoy Gateway |
 | gitea | 12.7.0 | Gitea Helm chart for Kubernetes |
 | gitlab | 10.7.0 | GitLab is the most comprehensive AI-powered DevSecOps Platform. |
-| grafana | 15.7.0 | The leading tool for querying and visualizing time series and metrics. |
+| grafana | 15.7.1 | The leading tool for querying and visualizing time series and metrics. |
 | haproxy-ingress | 0.16.5 | Ingress controller for HAProxy loadbalancer |
 | harbor | 1.20.0 | An open source trusted cloud native registry that stores, signs, and |
 | headlamp | 0.47.0 | Headlamp is an easy-to-use and extensible Kubernetes web UI. |
 | higress | 2.2.8 | Helm chart for deploying Higress gateways |
 | imgproxy | 1.1.0 | A fast and secure standalone server for resizing and converting remote |
 | ingress-nginx | 4.15.1 | Ingress controller for Kubernetes using NGINX as a reverse proxy and |
-| jenkins | 5.16.3 | 'Jenkins - Build great things at any scale! As the leading open source |
+| jenkins | 5.17.1 | 'Jenkins - Build great things at any scale! As the leading open source |
 | jira | 2.0.22 | A chart for installing Jira Data Center on Kubernetes |
 | jumpserver | v5.4.0 | A Helm chart for Deploying Jumpserver on Kubernetes |
 | kafka | 32.5.0 | Apache Kafka is a distributed streaming platform designed to build real-time |
-| kube-prometheus-stack | 96.11.0 | kube-prometheus-stack collects Kubernetes manifests, Grafana dashboards, |
+| kube-prometheus-stack | 96.11.1 | kube-prometheus-stack collects Kubernetes manifests, Grafana dashboards, |
 | kube-starrocks | 1.11.8 | kube-starrocks includes two subcharts, operator and starrocks |
 | kubetail | 0.26.0 | General-purpose logging dashboard for Kubernetes |
 | lobe-chat | 1.143.3 | A Helm chart for deploying lobe-chat on Kubernetes |
@@ -42,11 +42,11 @@
 | mongodb | 18.1.20 | MongoDB(R) is a relational open source NoSQL database. Easy to use, it |
 | mysql | 14.0.3 | MySQL is a fast, reliable, scalable, and easy to use open source relational |
 | nats | 2.15.4 | A Helm chart for the NATS.io High Speed Cloud Native Distributed Communications |
-| nexus-repository-manager | 88.13.1 | Nexus Repository Manager 3 Single‑Instance Helm Chart |
+| nexus-repository-manager | 88.13.2 | Nexus Repository Manager 3 Single‑Instance Helm Chart |
 | nfs-subdir-external-provisioner | 4.0.18 | nfs-subdir-external-provisioner is an automatic provisioner that used |
 | node-feature-discovery | 0.20.1 | 'Node Feature Discovery (NFD) is a Kubernetes add-on for detecting hardware |
 | nui | 0.1.6 | NATS Free and open source UI |
-| ollama | 1.98.0 | Get up and running with large language models locally. |
+| ollama | 1.99.0 | Get up and running with large language models locally. |
 | onedev | 11.9.0 | All-In-One DevOps Platform |
 | open-webui | 19.3.0 | "Open WebUI |
 | opencost | 2.5.37 | OpenCost and OpenCost UI |
@@ -54,14 +54,14 @@
 | openldap-stack-ha | 4.3.3 | Community developed LDAP software |
 | openldap | 2.0.4 | Community developed LDAP software |
 | openobserve-collector | 0.12.1 | An opinionated installation of OTEL Collector for OpenObserve |
-| openobserve-standalone | 1.3.0 | Logs, Metrics and Traces, Dashboards, RUM, Error tracking, Session replay |
-| openobserve | 1.3.0 | Logs, Metrics and Traces, Dashboards, RUM, Error tracking, Session replay |
+| openobserve-standalone | 1.3.1 | Logs, Metrics and Traces, Dashboards, RUM, Error tracking, Session replay |
+| openobserve | 1.3.2 | Logs, Metrics and Traces, Dashboards, RUM, Error tracking, Session replay |
 | openspeedtest | 2.0.6 | SpeedTest by OpenSpeedTest |
 | pgadmin4 | 1.63.0 | pgAdmin4 is a web based administration tool for PostgreSQL database |
 | photoprism | 2.0.0 | AI-powered, self-hosted photo management (PhotoPrism) with Ingress and |
 | phpmyadmin | 20.0.1 | phpMyAdmin is a free software tool written in PHP, intended to handle |
 | postgresql | 18.2.0 | PostgreSQL (Postgres) is an open source object-relational database known |
-| prometheus-blackbox-exporter | 13.0.0 | Prometheus Blackbox Exporter |
+| prometheus-blackbox-exporter | 13.0.1 | Prometheus Blackbox Exporter |
 | prometheus-pushgateway | 3.11.2 | A Helm chart for prometheus pushgateway |
 | prometheus-smartctl-exporter | 0.20.1 | A Helm chart for Kubernetes |
 | rancher | 2.16.0 | Install Rancher Server to manage Kubernetes clusters across providers. |
