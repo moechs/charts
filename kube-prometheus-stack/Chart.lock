@@ -13,6 +13,6 @@ dependencies:
   version: 15.7.0
 - name: prometheus-windows-exporter
   repository: oci://ghcr.io/prometheus-community/charts
-  version: 0.14.1
-digest: sha256:cbfe65d3f04911b86cd0aba341d6368ceaeccef45764bd4472f00822d63a95c2
-generated: "2026-12-26T15:02:20.33370082Z"
+  version: 0.14.2
+digest: sha256:519beb53200fe682ed353e48e69b44b40820cfba8d809543ac3780cf6e4a5855
+generated: "2026-12-28T08:20:36.277133386Z"
