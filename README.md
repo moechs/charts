@@ -4,9 +4,9 @@
 | ------- | --------- | --------------- |
 | alidns-webhook | 0.8.3 | Deploys alidns webhook for cert-manager. |
 | apisix | 3.1.0 | A Helm chart for Apache APISIX v3 |
-| argo-cd | 10.20.14 | A Helm chart for Argo CD, a declarative, GitOps continuous delivery tool |
+| argo-cd | 10.21.2 | A Helm chart for Argo CD, a declarative, GitOps continuous delivery tool |
 | argo-events | 2.5.1 | A Helm chart for Argo Events, the event-driven workflow automation framework |
-| argo-rollouts | 2.44.2 | A Helm chart for Argo Rollouts |
+| argo-rollouts | 2.44.3 | A Helm chart for Argo Rollouts |
 | argo-workflows | 2.0.23 | A Helm chart for Argo Workflows |
 | cert-manager | v1.22.0 | A Helm chart for cert-manager |
 | cilium | 1.20.6 | eBPF-based Networking, Security, and Observability |
@@ -28,11 +28,11 @@
 | higress | 2.2.8 | Helm chart for deploying Higress gateways |
 | imgproxy | 1.1.0 | A fast and secure standalone server for resizing and converting remote |
 | ingress-nginx | 4.15.1 | Ingress controller for Kubernetes using NGINX as a reverse proxy and |
-| jenkins | 5.18.0 | 'Jenkins - Build great things at any scale! As the leading open source |
+| jenkins | 5.19.0 | 'Jenkins - Build great things at any scale! As the leading open source |
 | jira | 2.0.22 | A chart for installing Jira Data Center on Kubernetes |
 | jumpserver | v5.4.0 | A Helm chart for Deploying Jumpserver on Kubernetes |
 | kafka | 32.5.0 | Apache Kafka is a distributed streaming platform designed to build real-time |
-| kube-prometheus-stack | 96.13.1 | kube-prometheus-stack collects Kubernetes manifests, Grafana dashboards, |
+| kube-prometheus-stack | 96.14.1 | kube-prometheus-stack collects Kubernetes manifests, Grafana dashboards, |
 | kube-starrocks | 1.11.8 | kube-starrocks includes two subcharts, operator and starrocks |
 | kubetail | 0.26.0 | General-purpose logging dashboard for Kubernetes |
 | lobe-chat | 1.143.3 | A Helm chart for deploying lobe-chat on Kubernetes |
@@ -48,14 +48,14 @@
 | nui | 0.1.6 | NATS Free and open source UI |
 | ollama | 1.99.0 | Get up and running with large language models locally. |
 | onedev | 11.9.0 | All-In-One DevOps Platform |
-| open-webui | 19.3.0 | "Open WebUI |
+| open-webui | 20.2.0 | "Open WebUI |
 | opencost | 2.5.37 | OpenCost and OpenCost UI |
 | openebs | 4.6.2 | Containerized Attached Storage for Kubernetes |
 | openldap-stack-ha | 4.3.3 | Community developed LDAP software |
 | openldap | 2.0.4 | Community developed LDAP software |
 | openobserve-collector | 0.12.1 | An opinionated installation of OTEL Collector for OpenObserve |
 | openobserve-standalone | 1.3.1 | Logs, Metrics and Traces, Dashboards, RUM, Error tracking, Session replay |
-| openobserve | 1.3.2 | Logs, Metrics and Traces, Dashboards, RUM, Error tracking, Session replay |
+| openobserve | 1.3.3 | Logs, Metrics and Traces, Dashboards, RUM, Error tracking, Session replay |
 | openspeedtest | 2.0.6 | SpeedTest by OpenSpeedTest |
 | pgadmin4 | 1.63.0 | pgAdmin4 is a web based administration tool for PostgreSQL database |
 | photoprism | 2.0.0 | AI-powered, self-hosted photo management (PhotoPrism) with Ingress and |
