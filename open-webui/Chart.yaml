@@ -10,13 +10,6 @@ dependencies:
   name: ollama
   repository: https://otwld.github.io/ollama-helm/
   version: '>=0.24.0'
-- condition: pipelines.enabled
-  import-values:
-  - child: service
-    parent: pipelines.service
-  name: pipelines
-  repository: https://helm.openwebui.com
-  version: '>=0.10.1'
 - condition: tika.enabled
   name: tika
   repository: https://apache.jfrog.io/artifactory/tika
@@ -39,4 +32,4 @@ sources:
 - https://github.com/open-webui/open-webui/pkgs/container/open-webui
 - https://github.com/otwld/ollama-helm/
 - https://hub.docker.com/r/ollama/ollama
-version: 19.3.0
+version: 20.2.0

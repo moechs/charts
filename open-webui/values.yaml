@@ -42,20 +42,6 @@ ollamaUrls: []
 # @section -- External Tools configuration
 ollamaUrlsFromExtraEnv: false
 
-pipelines:
-  # -- Automatically install Pipelines chart to extend Open WebUI functionality using Pipelines: https://github.com/open-webui/pipelines
-  # @section -- External Tools configuration
-  enabled: true
-  # -- Override the Pipelines subchart name. If not set, uses the release name with '-pipelines' suffix for multiple instance support
-  # @section -- External Tools configuration
-  fullnameOverride: ""
-  # -- This section can be used to pass required environment variables to your pipelines (e.g. Langfuse hostname)
-  # @section -- External Tools configuration
-  extraEnvVars: []
-  # -- Resource requests/limits for the Pipelines subchart container. See the [pipelines chart's values.yaml](https://github.com/open-webui/helm-charts/blob/main/charts/pipelines/values.yaml) for the full field.
-  # @section -- External Tools configuration
-  resources: {}
-
 tika:
   # -- Automatically install Apache Tika to extend Open WebUI
   # @section -- External Tools configuration
@@ -185,6 +171,9 @@ podLabels: {}
 # -- Number of Open WebUI replicas
 replicaCount: 1
 
+# -- Set the replica value, ensure `false` when using auto-scaling
+setReplicas: true
+
 # -- Revision history limit for the workload manager (deployment).
 revisionHistoryLimit: 10
 
@@ -238,39 +227,38 @@ serviceAccount:
   # @section -- Service Account configuration
   automountServiceAccountToken: false
 
-# -- Probe for liveness of the Open WebUI container
+# -- Probe for liveness of the Open WebUI container. Set to `null` to disable.
 # ref: <https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes>
 # @section -- Probes configuration
-livenessProbe: {}
-# livenessProbe:
-#   httpGet:
-#     path: /health
-#     port: http
-#   failureThreshold: 1
-#   periodSeconds: 10
+livenessProbe:
+  httpGet:
+    path: /health
+    port: http
+  periodSeconds: 20
+  failureThreshold: 3
+  timeoutSeconds: 5
 
-# -- Probe for readiness of the Open WebUI container
+# -- Probe for readiness of the Open WebUI container (`/ready`). Set to `null` to disable.
 # ref: <https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes>
 # @section -- Probes configuration
-readinessProbe: {}
-# readinessProbe:
-#   httpGet:
-#     path: /health/db
-#     port: http
-#   failureThreshold: 1
-#   periodSeconds: 10
+readinessProbe:
+  httpGet:
+    path: /ready
+    port: http
+  periodSeconds: 10
+  failureThreshold: 3
+  timeoutSeconds: 5
 
-# -- Probe for startup of the Open WebUI container
+# -- Probe for startup of the Open WebUI container (`/ready`). Set to `null` to disable.
 # ref: <https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes>
 # @section -- Probes configuration
-startupProbe: {}
-# startupProbe:
-#   httpGet:
-#     path: /health
-#     port: http
-#   initialDelaySeconds: 30
-#   periodSeconds: 5
-#   failureThreshold: 20
+startupProbe:
+  httpGet:
+    path: /ready
+    port: http
+  periodSeconds: 10
+  failureThreshold: 30
+  timeoutSeconds: 5
 
 # -- Resource requests and limits for the Open WebUI container
 resources: {}
@@ -534,7 +522,7 @@ service:
 # @section -- OpenAI API configuration
 enableOpenaiApi: true
 
-# -- OpenAI base API URL to use. Defaults to the Pipelines service endpoint when Pipelines are enabled, and "https://api.openai.com/v1" if Pipelines are not enabled and this value is blank
+# -- OpenAI base API URL to use. Defaults to "https://api.openai.com/v1" if this value is blank
 # @section -- OpenAI API configuration
 openaiBaseApiUrl: "https://api.openai.com/v1"
 
@@ -544,7 +532,7 @@ openaiBaseApiUrls: []
   # - "https://api.openai.com/v1"
   # - "https://api.company.openai.com/v1"
 
-# -- OpenAI API key to use. Default API key value for Pipelines if `openaiBaseApiUrl` is blank. Should be updated in a production deployment, or be changed to the required API key if not using Pipelines (ignored if openaiApiKeyExistingSecret is set)
+# -- OpenAI API key to use. Should be updated in a production deployment (ignored if openaiApiKeyExistingSecret is set)
 # @section -- OpenAI API configuration
 openaiApiKey: "0p3n-w3bu!"
 # -- OpenAI API key from an existing secret
@@ -554,7 +542,7 @@ openaiApiKeyExistingSecret: ""
 # @section -- OpenAI API configuration
 openaiApiKeyExistingSecretKey: ""
 
-# -- List of OpenAI API keys for each OpenAI base API URLs to use. The number of keys must match the number of URLs in `openaiBaseApiUrls` and respect the same order. If `pipelines.enabled` is true, it needs one more key (so the list length should be openaiBaseApiUrls length + 1) and the first key will be used for Pipelines. (ignored if openaiApiKeysExistingSecret is set)
+# -- List of OpenAI API keys for each OpenAI base API URLs to use. The number of keys must match the number of URLs in `openaiBaseApiUrls` and respect the same order. (ignored if openaiApiKeysExistingSecret is set)
 # @section -- OpenAI API configuration
 openaiApiKeys: []
   # - "0p3n-w3bu!"

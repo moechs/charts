@@ -17,7 +17,9 @@ metadata:
     {{- toYaml . | nindent 4 }}
   {{- end }}
 spec:
+  {{- if .Values.setReplicas }}
   replicas: {{ .Values.replicaCount }}
+  {{- end }}
   {{- if eq $kind "Deployment" }}
   revisionHistoryLimit: {{ .Values.revisionHistoryLimit }}
   {{- end }}
@@ -45,7 +47,7 @@ spec:
         {{- end }}
       {{- with .Values.podAnnotations }}
       annotations:
-        {{- toYaml . | nindent 8 }}
+        {{- tpl (toYaml .) $ | nindent 8 }}
       {{- end }}
     spec:
       {{- with .Values.imagePullSecrets }}
@@ -83,8 +85,12 @@ spec:
         {{- with .Values.volumeMounts.initContainer }}
         {{- toYaml . | nindent 8 }}
         {{- end }}
-      {{- with .Values.extraInitContainers }}
-      {{- toYaml . | nindent 6 }}
+      {{- if .Values.extraInitContainers }}
+      {{- if typeIs "string" .Values.extraInitContainers }}
+      {{- tpl .Values.extraInitContainers $ | nindent 6 }}
+      {{- else }}
+      {{- tpl (toYaml .Values.extraInitContainers) $ | nindent 6 }}
+      {{- end }}
       {{- end }}
       enableServiceLinks: false
       automountServiceAccountToken: {{ .Values.serviceAccount.automountServiceAccountToken }}
@@ -153,7 +159,22 @@ spec:
         - name: "ENABLE_OLLAMA_API"
           value: "False"
         {{- end }}
-        {{- if and .Values.enableOpenaiApi .Values.openaiBaseApiUrl (not .Values.openaiBaseApiUrls) (not .Values.pipelines.enabled) }}
+        {{- if and .Values.enableOpenaiApi .Values.openaiBaseApiUrls }}
+        # If OpenAI API URL(s) set, use OPENAI_API_BASE_URLS to support all the endpoints in the chart
+        - name: "OPENAI_API_BASE_URLS"
+          value: {{ join ";" .Values.openaiBaseApiUrls | quote }}
+        {{- if or .Values.openaiApiKeys .Values.openaiApiKeysExistingSecret }}
+        - name: "OPENAI_API_KEYS"
+        {{- if .Values.openaiApiKeysExistingSecret }}
+          valueFrom:
+            secretKeyRef:
+              name: {{ .Values.openaiApiKeysExistingSecret }}
+              key: {{ .Values.openaiApiKeysExistingSecretKey }}
+        {{- else }}
+          value: {{ .Values.openaiApiKeys | join ";" | quote }}
+        {{- end }}
+        {{- end }}
+        {{- else if and .Values.enableOpenaiApi .Values.openaiBaseApiUrl }}
         # If only an OpenAI API value is set, set it to OPENAI_API_BASE_URL
         - name: "OPENAI_API_BASE_URL"
           value: {{ tpl .Values.openaiBaseApiUrl . | quote }}
@@ -166,66 +187,6 @@ spec:
               key: {{ .Values.openaiApiKeyExistingSecretKey }}
         {{- else }}
           value: {{ .Values.openaiApiKey | quote }}
-        {{- end }}
-        {{- end }}
-        {{- else if and .Values.enableOpenaiApi .Values.openaiBaseApiUrl .Values.pipelines.enabled (not .Values.openaiBaseApiUrls) }}
-        # If Pipelines is enabled and OpenAI API value is set, use OPENAI_API_BASE_URLS with combined values
-        - name: "OPENAI_API_BASE_URLS"
-          value: "{{ include "pipelines.serviceEndpoint" . }};{{ tpl .Values.openaiBaseApiUrl . }}"
-        {{- if or .Values.openaiApiKeys .Values.openaiApiKeysExistingSecret }}
-        - name: "OPENAI_API_KEYS"
-        {{- if .Values.openaiApiKeysExistingSecret }}
-          valueFrom:
-            secretKeyRef:
-              name: {{ .Values.openaiApiKeysExistingSecret }}
-              key: {{ .Values.openaiApiKeysExistingSecretKey }}
-        {{- else }}
-          value: {{ .Values.openaiApiKeys | join ";" | quote }}
-        {{- end }}
-        {{- end }}
-        {{- else if and .Values.enableOpenaiApi .Values.pipelines.enabled (not .Values.openaiBaseApiUrl) (not .Values.openaiBaseApiUrls) }}
-        # If Pipelines is enabled and no OpenAI API values are set, set OPENAI_API_BASE_URL to the Pipelines server endpoint
-        - name: "OPENAI_API_BASE_URL"
-          value: {{ include "pipelines.serviceEndpoint" . | quote }}
-        {{- if or .Values.openaiApiKey .Values.openaiApiKeyExistingSecret }}
-        - name: "OPENAI_API_KEY"
-        {{- if .Values.openaiApiKeyExistingSecret }}
-          valueFrom:
-            secretKeyRef:
-              name: {{ .Values.openaiApiKeyExistingSecret }}
-              key: {{ .Values.openaiApiKeyExistingSecretKey }}
-        {{- else }}
-          value: {{ .Values.openaiApiKey | quote }}
-        {{- end }}
-        {{- end }}
-        {{- else if and .Values.enableOpenaiApi .Values.openaiBaseApiUrls .Values.pipelines.enabled }}
-        # If OpenAI API value(s) set and Pipelines is enabled, use OPENAI_API_BASE_URLS to support all the endpoints in the chart
-        - name: "OPENAI_API_BASE_URLS"
-          value: "{{ include "pipelines.serviceEndpoint" . }};{{ join ";" .Values.openaiBaseApiUrls }}"
-        {{- if or .Values.openaiApiKeys .Values.openaiApiKeysExistingSecret }}
-        - name: "OPENAI_API_KEYS"
-        {{- if .Values.openaiApiKeysExistingSecret }}
-          valueFrom:
-            secretKeyRef:
-              name: {{ .Values.openaiApiKeysExistingSecret }}
-              key: {{ .Values.openaiApiKeysExistingSecretKey }}
-        {{- else }}
-          value: {{ .Values.openaiApiKeys | join ";" | quote }}
-        {{- end }}
-        {{- end }}
-        {{- else if and .Values.enableOpenaiApi .Values.openaiBaseApiUrls (not .Values.pipelines.enabled) }}
-        # If OpenAI API value(s) set and Pipelines is disabled, use OPENAI_API_BASE_URLS without Pipelines endpoint
-        - name: "OPENAI_API_BASE_URLS"
-          value: {{ join ";" .Values.openaiBaseApiUrls | quote }}
-        {{- if or .Values.openaiApiKeys .Values.openaiApiKeysExistingSecret }}
-        - name: "OPENAI_API_KEYS"
-        {{- if .Values.openaiApiKeysExistingSecret }}
-          valueFrom:
-            secretKeyRef:
-              name: {{ .Values.openaiApiKeysExistingSecret }}
-              key: {{ .Values.openaiApiKeysExistingSecretKey }}
-        {{- else }}
-          value: {{ .Values.openaiApiKeys | join ";" | quote }}
         {{- end }}
         {{- end }}
         {{- else if not .Values.enableOpenaiApi }}
