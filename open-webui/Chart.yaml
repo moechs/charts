@@ -32,4 +32,4 @@ sources:
 - https://github.com/open-webui/open-webui/pkgs/container/open-webui
 - https://github.com/otwld/ollama-helm/
 - https://hub.docker.com/r/ollama/ollama
-version: 20.2.0
+version: 20.2.1
