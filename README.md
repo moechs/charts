@@ -21,18 +21,18 @@
 | gateway-helm | 1.10.1 | The Helm chart for Envoy Gateway |
 | gitea | 12.7.0 | Gitea Helm chart for Kubernetes |
 | gitlab | 10.7.0 | GitLab is the most comprehensive AI-powered DevSecOps Platform. |
-| grafana | 15.7.1 | The leading tool for querying and visualizing time series and metrics. |
+| grafana | 15.9.0 | The leading tool for querying and visualizing time series and metrics. |
 | haproxy-ingress | 0.16.5 | Ingress controller for HAProxy loadbalancer |
 | harbor | 1.20.0 | An open source trusted cloud native registry that stores, signs, and |
 | headlamp | 0.47.0 | Headlamp is an easy-to-use and extensible Kubernetes web UI. |
 | higress | 2.2.8 | Helm chart for deploying Higress gateways |
 | imgproxy | 1.1.0 | A fast and secure standalone server for resizing and converting remote |
 | ingress-nginx | 4.15.1 | Ingress controller for Kubernetes using NGINX as a reverse proxy and |
-| jenkins | 5.19.0 | 'Jenkins - Build great things at any scale! As the leading open source |
+| jenkins | 5.19.1 | 'Jenkins - Build great things at any scale! As the leading open source |
 | jira | 2.0.22 | A chart for installing Jira Data Center on Kubernetes |
 | jumpserver | v5.4.0 | A Helm chart for Deploying Jumpserver on Kubernetes |
 | kafka | 32.5.0 | Apache Kafka is a distributed streaming platform designed to build real-time |
-| kube-prometheus-stack | 96.14.1 | kube-prometheus-stack collects Kubernetes manifests, Grafana dashboards, |
+| kube-prometheus-stack | 97.3.1 | kube-prometheus-stack collects Kubernetes manifests, Grafana dashboards, |
 | kube-starrocks | 1.11.8 | kube-starrocks includes two subcharts, operator and starrocks |
 | kubetail | 0.26.0 | General-purpose logging dashboard for Kubernetes |
 | lobe-chat | 1.143.3 | A Helm chart for deploying lobe-chat on Kubernetes |
@@ -48,7 +48,7 @@
 | nui | 0.1.6 | NATS Free and open source UI |
 | ollama | 1.99.0 | Get up and running with large language models locally. |
 | onedev | 11.9.0 | All-In-One DevOps Platform |
-| open-webui | 20.2.0 | "Open WebUI |
+| open-webui | 20.2.1 | "Open WebUI |
 | opencost | 2.5.37 | OpenCost and OpenCost UI |
 | openebs | 4.6.2 | Containerized Attached Storage for Kubernetes |
 | openldap-stack-ha | 4.3.3 | Community developed LDAP software |
