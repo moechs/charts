@@ -1,8 +1,7 @@
 annotations:
   artifacthub.io/category: integration-delivery
   artifacthub.io/changes: |
-    - Reduce the role that lets Jenkins launch agents to the permissions that the Kubernetes plugin uses.
-    - If your pipelines or other plugins use the Jenkins service account for more than launching agents, for example to update pods or delete persistent volume claims, give it those permissions in a separate role.
+    - Update `git` to version `5.12.0`
   artifacthub.io/images: |
     - name: jenkins
       image: docker.io/jenkins/jenkins:2.580.3-jdk25
@@ -47,4 +46,4 @@ sources:
 - https://github.com/maorfr/kube-tasks
 - https://github.com/jenkinsci/configuration-as-code-plugin
 type: application
-version: 5.19.0
+version: 5.19.1
